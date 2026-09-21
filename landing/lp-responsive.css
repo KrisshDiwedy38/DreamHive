@@ -98,56 +98,34 @@
       padding: 0.5rem;
    }
 
-   /* JOURNEY */
+   /* BUILD IN PUBLIC */
 
-   .jn-text{
-      font-size: 2rem;
-      margin-top: 100px;
-   }
-   
-   .jn-pics{
-      width: 100%;
-      justify-content: center;
-      display: flex;
-      margin: 0;
-      height: max-content;
+   .section-heading{
+      font-size: 1.8rem;
    }
 
-   .j-pic{
-      width: 70%;
-      height: max-content;
+   .log-content{
+      flex-direction: column;
+      gap: 32px;
    }
-   .comm-pic{
+
+   .log-notes{
+      max-width: 100%;
+      text-align: center;
+   }
+
+   .log-notes p{
+      text-align: center;
+   }
+
+   .log-entry{
       width: 100%;
-      height: max-content;
+      max-width: 340px;
    }
 
    footer{
-      margin-top: 50px;
-      padding: 50px;
-      height: 200px;
-      column-gap: 50px;
-      justify-content: center;
-      align-content: center;
-      border-top: 1px dashed rgba(0, 0, 0, 0.5);
-   }
-   
-   .f-logo{
-      width: 200px;
-      height: 200px;
-   }
-   
-   .f-text{
-      font-size: 1rem;
-      color: black;
-      text-shadow: none;
-   }
-
-   /* WORKSHOP */
-
-   .ws-text{
-      font-size: 2rem;
-
+      margin-top: 80px;
+      padding: 36px 0;
    }
 }
 
@@ -156,11 +134,15 @@
       width: 100%;
    }
 
-   .jn-text{
-      font-size: 1.5rem;
-   }
-   .ws-text{
+   .section-heading{
       font-size: 1.5rem;
    }
 
+   .tab-row{
+      gap: 4px 12px;
+   }
+
+   .tab{
+      font-size: 0.9rem;
+   }
 }

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>DreamHive</title>
+   <link rel="shortcut icon" href="logo-and-pics/logo.png" type="image/x-icon">
+   <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="lp-style.css">
+   <link rel="stylesheet" href="lp-responsive.css">
+</head>
+<body>
+   <header>
+      <div class="header-box">
+         <div>
+            <a href="index.html">
+               <img src="logo-and-pics/logo.png" alt="logo" class="dh-logo">
+            </a>
+         </div>
+      </div>
+   </header>
+   <main>
+      <p class="main-slogan"> 
+         Share. Track. Organize. Connect.
+      </p>
+      <p class="main-slogan-sub">
+         do it all with DreamHive
+      </p>
+      <div class="preview">
+         <img src="logo-and-pics/bob-tag.png"  class="main-tag" >
+         <img src="logo-and-pics/bob-tag2.png"  class="bob-tag"> 
+         <img src="logo-and-pics/giphy.webp" class="p-image">
+         <img src="logo-and-pics/bob-text.png" class="bob-text">
+      </div>
+         <button  class="CAD" data-trigger = "form" id="CAD">
+            SIGN UP ON THE WAITLIST
+         </button>
+      </a>
+   </main>
+   <section class="log-section">
+      <h2 class="section-heading">Build in public</h2>
+      <div class="log-content">
+         <div class="log-notes">
+            <p>Post what you're working on, not just what you finished.</p>
+            <p>Every reply is someone who's building too.</p>
+            <p>Momentum is easier to keep when people are watching.</p>
+         </div>
+         <div class="log-entry">
+            <span class="stamp" aria-hidden="true">logged</span>
+            <div class="log-entry-header">
+               <span class="avatar-dot"></span>
+               <span class="log-name">Priya N.</span>
+            </div>
+            <p class="log-post">Shipped the onboarding redesign today.</p>
+            <div class="log-reply">
+               <span class="log-name">Marcus T.</span>
+               <p>Been stuck on this for weeks &mdash; inspiring, thanks for sharing the process.</p>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <section class="dashboard-section">
+      <h2 class="section-heading">Your public dashboard</h2>
+      <p class="section-sub">Calendar, to-dos, and habits show up on your profile by default. Your journal never does.</p>
+
+      <div class="tab-row" role="tablist">
+         <button class="tab active" id="calendar-tag" data-panel="calendar-panel">Calendar</button>
+         <button class="tab" id="todo-tag" data-panel="todo-panel">Todo list</button>
+         <button class="tab" id="journal-tag" data-panel="journal-panel">Journal</button>
+         <button class="tab" id="trackers-tag" data-panel="tracker-panel">Habit tracker</button>
+      </div>
+
+      <div class="tool-panel">
+         <div class="tool-mock active" id="calendar-panel">
+            <div class="tool-mock-header">
+               <span>Calendar</span>
+               <span class="visibility-tag">public on your profile</span>
+            </div>
+            <div class="mini-calendar">
+               <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+               <span>3</span><span>4</span><span class="today">5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+            </div>
+            <div class="mini-events">
+               <span class="event-bar"></span>
+               <span class="event-bar short"></span>
+            </div>
+         </div>
+
+         <div class="tool-mock" id="todo-panel">
+            <div class="tool-mock-header">
+               <span>Todo list</span>
+               <span class="visibility-tag">public on your profile</span>
+            </div>
+            <ul class="mini-todo">
+               <li class="done">Book flights for the meetup</li>
+               <li class="done">Draft launch email</li>
+               <li>Record demo walkthrough</li>
+               <li>Reply to beta feedback</li>
+            </ul>
+         </div>
+
+         <div class="tool-mock" id="journal-panel">
+            <div class="tool-mock-header">
+               <span>Journal</span>
+               <span class="visibility-tag private">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 5.5V4a3 3 0 0 1 6 0v1.5" stroke="currentColor" stroke-width="1.1"/><rect x="2" y="5.5" width="8" height="5.5" rx="1" stroke="currentColor" stroke-width="1.1"/></svg>
+                  private &mdash; visible only to you
+               </span>
+            </div>
+            <div class="mini-journal">
+               <span class="redact"></span>
+               <span class="redact short"></span>
+               <span class="redact"></span>
+            </div>
+         </div>
+
+         <div class="tool-mock" id="tracker-panel">
+            <div class="tool-mock-header">
+               <span>Habit tracker</span>
+               <span class="visibility-tag">public on your profile</span>
+            </div>
+            <div class="mini-heatmap" aria-hidden="true">
+               <span style="--l:0.15"></span><span style="--l:0.9"></span><span style="--l:0.4"></span><span style="--l:1"></span><span style="--l:0.6"></span><span style="--l:1"></span><span style="--l:0.15"></span>
+               <span style="--l:1"></span><span style="--l:1"></span><span style="--l:0.4"></span><span style="--l:0.9"></span><span style="--l:1"></span><span style="--l:0.6"></span><span style="--l:1"></span>
+            </div>
+            <p class="streak-line">12-day streak</p>
+         </div>
+      </div>
+
+      <button class="CAD" data-trigger="form">SIGN UP NOW!</button>
+   </section>
+
+   <div class="modal-overlay" id="modal-overlay">
+        <div class="form-container" id="form-container">
+            <button class="close" id="close-button">×</button>
+            <form class="sign-up-form" name="google-sheet" id="signup-form">
+                <h2>Sign up for the waitlist</h2>
+                
+                <label for="fName">First Name:</label>
+                <input type="text" class="f-name" id="fName" name="first-name" required>
+                
+                <label for="lName">Last Name:</label>
+                <input type="text" class="l-name" id="lName" name="last-name" required>
+                
+                <label for="Email">Email:</label>
+                <input type="email" class="email" id="Email" name="email" required>
+                
+                <button type="submit" class="submit-button" id="submit-button">SUBMIT</button>
+                
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    Submitting...
+                </div>
+                
+                <div class="success-message" id="success-message">
+                    You're on the list
+                </div>
+
+                <div class="error-message" id="error-message"></div>
+            </form>
+        </div>
+      </div>
+   <footer>
+      <img src="logo-and-pics/logo.png" alt="DreamHive" class="f-logo">
+      <p class="f-text">share. track. organize. connect.</p>
+   </footer>
+
+
+   <script src="lp-script.js"></script>
+
+</body>
+</html>
