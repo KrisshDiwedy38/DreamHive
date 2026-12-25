@@ -7,6 +7,8 @@ import sys
 def main():
     """Run administrative tasks."""
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'dreamhive.settings')
+    # Local development only: production loads wsgi via api/index.py, not this file.
+    os.environ.setdefault('DEBUG', 'True')
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:
