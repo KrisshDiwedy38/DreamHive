@@ -1,29 +1,161 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+/* Shared basics: fonts, colours, buttons and focus. Section layout is in lp-style.css. */
 
-:root{
-   --ink: #111110;
-   --paper-dim: #F3F1EC;
-   --stamp: #B3261E;
-   --line: rgba(17, 17, 16, 0.16);
+@font-face {
+  font-family: Inter;
+  src: url(fonts/inter-latin-wght-normal.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-html{
-   background-color: rgb(255, 255, 255);
-   font-family: "Inter", sans-serif;
-   scroll-behavior: smooth;
+@font-face {
+  font-family: Gaegu;
+  src: url(fonts/gaegu-latin-700-normal.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
 }
-body{
-   margin: 0;
-   width: 100%;
-   display: flex;
-   flex-direction: column;
-   justify-content: center;
-   align-content: center;
+
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --dim: #f3f1ec;
+  --ink: #111110;
+  --on-ink: #fff;
+  --soft: #514f49;
+  --line: #d9d8d6;
+  --control: #8a867c;
+  --red: #b3261e;
+  --red-text: #b3261e;
+  /* Honeycomb fills, from nothing done to everything done */
+  --level-0: #fff;
+  --level-1: #ebc4c1;
+  --level-2: #d07a74;
+  --level-3: #b3261e;
 }
-p{
-   text-align: center;
-   align-content: center;
-   font-weight: 500;
-   font-size: 2rem;
-   color: black;
+
+/* Follows the device. There is no theme switch on this page. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141413;
+    --dim: #21201e;
+    --ink: #f4f2ec;
+    --on-ink: #141413;
+    --soft: #bdb8ae;
+    --line: #383632;
+    --control: #827d73;
+    --red: #c9362c;
+    --red-text: #f28b81;
+    --level-0: #141413;
+    --level-1: #652b26;
+    --level-2: #98352d;
+    --level-3: #c9362c;
+  }
+
+  .logo img {
+    filter: invert(1);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Our display rules would otherwise beat the browser's own [hidden] rule. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.5 Inter, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+b {
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.soft {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.button:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button.big {
+  height: 56px;
+  padding: 0 28px;
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button {
+    transition: none;
+  }
 }

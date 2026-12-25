@@ -1,148 +1,274 @@
-@media (max-width: 1000px) and (min-width: 700px) {
-   html,
-   body{
-      width: 100%;
-      overflow-x: hidden;
-   }
+/* Small laptops and tablets: same layout, tighter gaps. */
+@media (max-width: 1099px) {
+  .public,
+  .join {
+    gap: 48px;
+  }
 
-   .main-slogan{
-      font-size: 3.5rem;
-   }
+  .see {
+    column-gap: 48px;
+  }
 
-   .main-slogan-sub{
-      font-size: 1.5rem;
-   }
-   .preview{
-      display: flex;
-      flex-direction: column;
-      margin: 0;
-      width: 100%;
-   }
-   
-   .p-text{
-      font-size: 1.5rem;
-      text-align: center;
-   }
-
-   .main-tag{
-      visibility: hidden;
-   }
-
-   .bob-tag{
-      visibility: visible;
-      margin-bottom: -40px;
-      z-index: 5;
-   }
-   .p-image{
-      width: 200px;
-      height: 200px;
-      object-fit: cover;
-   }
-
-   .CAD{
-      font-size: 1rem;
-      padding: 0.5rem;
-   }
-
+  .join {
+    grid-template-columns: minmax(0, 1fr) 420px;
+  }
 }
 
-@media (max-width: 700px) {
-   html,
-   body{
-      width: 100%;
-      overflow-x: hidden;
-   }
+/* Tablets and phones: one column, and each preview opens under its row. */
+@media (max-width: 899px) {
+  .public,
+  .see,
+  .join {
+    display: block;
+  }
 
-   .header-box{
-      width: 100%;
-   }
+  .public-text {
+    margin-bottom: 40px;
+  }
 
-   .main-slogan{
-      font-size: 2.5rem;
-   }
+  .days-top {
+    display: block;
+  }
 
-   .main-slogan-sub{
-      font-size: 1rem;
-   }
-   .preview{
-      display: flex;
-      flex-direction: column;
-      margin: 0;
-      width: 100%;
-   }
-   
-   .p-text{
-      font-size: 1rem;
-      text-align: center;
-   }
+  .days-top p {
+    margin-top: 16px;
+  }
 
-   .main-tag{
-      visibility: hidden;
-   }
+  .option {
+    width: 100%;
+  }
 
-   .bob-tag{
-      visibility: visible;
-      margin-bottom: -40px;
-      
-      z-index: 5;
-   }
+  .option[aria-expanded="true"] {
+    border-radius: 14px 14px 0 0;
+  }
 
-   .p-image{
-      width: 200px;
-      height: 200px;
-      object-fit: cover;
-   }
+  .preview {
+    min-height: 0;
+    padding: 0 16px 28px;
+    border-radius: 0 0 14px 14px;
+  }
 
-   .CAD{
-      font-size: 0.7rem;
-      padding: 0.5rem;
-   }
+  /* The row above already says all of this. */
+  .preview-top {
+    display: none;
+  }
 
-   /* BUILD IN PUBLIC */
+  .preview-body {
+    margin-top: 0;
+  }
 
-   .section-heading{
-      font-size: 1.8rem;
-   }
-
-   .log-content{
-      flex-direction: column;
-      gap: 32px;
-   }
-
-   .log-notes{
-      max-width: 100%;
-      text-align: center;
-   }
-
-   .log-notes p{
-      text-align: center;
-   }
-
-   .log-entry{
-      width: 100%;
-      max-width: 340px;
-   }
-
-   footer{
-      margin-top: 80px;
-      padding: 36px 0;
-   }
+  .join-form,
+  .joined {
+    margin-top: 28px;
+  }
 }
 
-@media (max-width: 500px) {
-   .bob-text{
-      width: 100%;
-   }
+/* Phones */
+@media (max-width: 699px) {
+  .wrap {
+    padding: 0 20px;
+  }
 
-   .section-heading{
-      font-size: 1.5rem;
-   }
+  .laptop-only {
+    display: none;
+  }
 
-   .tab-row{
-      gap: 4px 12px;
-   }
+  .phone-only {
+    display: block;
+  }
 
-   .tab{
-      font-size: 0.9rem;
-   }
+  br.phone-only {
+    display: inline;
+  }
+
+  h2 {
+    font-size: 34px;
+  }
+
+  header {
+    height: 64px;
+  }
+
+  header .logo img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hero {
+    padding: 48px 0 64px;
+  }
+
+  .hero h1 {
+    font-size: min(72px, calc((100vw - 40px) / 4.3));
+    line-height: 1;
+  }
+
+  .hero-bottom {
+    display: block;
+    margin-top: 28px;
+  }
+
+  .hero p {
+    font-size: 19px;
+  }
+
+  .public {
+    padding: 56px 0;
+  }
+
+  .public-text {
+    margin-bottom: 28px;
+  }
+
+  .public-text p {
+    margin-top: 14px;
+    font-size: 17px;
+  }
+
+  .post-text {
+    font-size: 23px;
+  }
+
+  /* Runs edge to edge */
+  .post-goal {
+    display: block;
+    margin: 20px -20px 0;
+    padding: 24px 20px;
+    border-radius: 0;
+  }
+
+  .post-goal > div {
+    margin-top: 10px;
+  }
+
+  .days {
+    padding: 56px 0;
+  }
+
+  .days-top {
+    display: block;
+    margin-bottom: 28px;
+  }
+
+  .days-top p {
+    margin-top: 14px;
+    font-size: 17px;
+  }
+
+  .see {
+    padding: 56px 0;
+  }
+
+  .see-top {
+    margin-bottom: 20px;
+  }
+
+  .see-top p {
+    font-size: 17px;
+  }
+
+  .option {
+    width: calc(100% + 40px);
+    margin: 0 -20px;
+    padding: 16px 20px;
+    font-size: 17px;
+  }
+
+  .option[aria-expanded="true"] {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .option:focus-visible {
+    outline-offset: -2px; /* the row touches both screen edges */
+  }
+
+  .preview {
+    margin: 0 -20px;
+    padding: 0 20px 28px;
+    border-radius: 0;
+  }
+
+  .join {
+    padding: 56px 0 48px;
+  }
+
+  .join-text > p {
+    font-size: 17px;
+  }
+
+  .clueless {
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .clueless .bob {
+    width: 120px;
+  }
+
+  .note {
+    padding-bottom: 28px;
+    font-size: 22px;
+    white-space: nowrap;
+  }
+
+  .join-form,
+  .joined {
+    margin-top: 0;
+  }
+
+  .names {
+    display: block;
+  }
+
+  .join-form .button {
+    border-radius: 14px;
+  }
+
+  footer {
+    display: block;
+    height: auto;
+    padding: 24px 0 120px; /* room for the bar */
+  }
+
+  footer span {
+    display: block;
+    margin-top: 8px;
+  }
+
+  .join-bar {
+    display: block;
+    position: fixed;
+    inset: auto 0 0;
+    padding: 12px 20px 30px;
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .join-bar .button {
+    width: 100%;
+    height: 54px;
+    border-radius: 14px;
+    font-size: 17px;
+  }
+
+  /* Stops the bar from covering whatever the keyboard moves to. */
+  html {
+    scroll-padding-bottom: 110px;
+  }
+}
+
+/* Very narrow phones: keeps Bob and his note side by side. */
+@media (max-width: 359px) {
+  .clueless {
+    gap: 12px;
+  }
+
+  .clueless .bob {
+    width: 96px;
+  }
+
+  .note {
+    font-size: 18px;
+  }
 }
