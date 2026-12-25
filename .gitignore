@@ -17,3 +17,12 @@ CLAUDE.md
 
 # Editors / OS
 .DS_Store
+
+# Secrets and Neon local files
+.env
+.env.*
+!.env.example
+.neon
+.mcp.json
+.agents/
+skills-lock.json
