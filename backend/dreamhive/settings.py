@@ -14,16 +14,21 @@ import os
 from pathlib import Path
 from urllib.parse import urlparse
 
+from django.core.exceptions import ImproperlyConfigured
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get(
-    'SECRET_KEY', 'django-insecure-!j+ycxq4^mc5!62_@vj90(@zw(95n#j^m8pky#%^hp6lm6+x&8'
-)
+# Off unless explicitly enabled, so a missing env var can't expose debug pages.
+# manage.py turns it on for local development.
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DEBUG', 'True') == 'True'
+# Production must set SECRET_KEY. The fallback is public, so it's debug-only.
+SECRET_KEY = os.environ.get('SECRET_KEY')
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured('Set the SECRET_KEY environment variable when DEBUG is off.')
+    SECRET_KEY = 'django-insecure-!j+ycxq4^mc5!62_@vj90(@zw(95n#j^m8pky#%^hp6lm6+x&8'
 
 ALLOWED_HOSTS = [h for h in os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',') if h]
 
