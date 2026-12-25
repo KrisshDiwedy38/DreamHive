@@ -1,672 +1,507 @@
-/* HEADER */
-html{
-   display: flex;
-   justify-content: center;
-   font-family: "Inter", sans-serif;
-   align-content: center;
-}
-
-header{
-   width: 100%;
-   height: max-content;
-   position: fixed;
-   display: flex;
-   justify-content: center;
-   background-color: rgba(255, 255,255, 0.7);
-   backdrop-filter: blur(16px);
-   top:0;
-   align-self: center;
-   z-index: 100;
-}
-
-.header-box{
-   width: 1200px;
-   height: max-content;
-   display: flex;
-   justify-content: center;
-   align-items: center;
-   z-index: 100;
-}
-
-.dh-logo{
-   height: 70px;
-   width: 70px;
-}
-
-
-body{
-   padding-top: 120px;
-   width: 1000px;
-   display: flex;
-   justify-content: center;
-
-}
-
-/* MAIN */
-main{
-   display: flex;
-   flex-direction: column;
-   justify-content: center;
-   align-items: center;
-}
-.main-slogan{
-   font-family: "Inter", sans-serif;
-   font-size: 5rem;
-   color: black;
-   margin: 0;
-   text-shadow: none;
-   font-weight: 600;
-}
-
-.main-slogan-sub{
-   margin: 0;
-   color: black;
-   text-shadow: none;
-}
-
-.preview{
-   display: flex;
-   flex-direction: row;
-   margin-top: 10px;
-   height: 450px;
-   width: 100%;
-   align-items: center;
-   align-content: center;
-   justify-content: center;
-}
-
-.main-tag{
-   width: 200px;
-}
-.bob-tag{
-   height: 80px;
-   width: 80px;
-   object-fit: contain;
-   visibility: hidden;
-}
-
-.bob-text{
-   flex: 1;
-   object-fit: contain;
-}
-.p-image{
-   width: 300px;
-   height: 100%;
-   border-radius: 50%;
-   object-fit: cover;
-}
-.p-text{
-   color: black;
-   width: 600px;
-   text-shadow: none;
-   font-size: 25px;
-   text-align: unset;
-}
-.CAD{
-   margin-top: 70px;
-   padding: 1rem  ;
-   width: max-content;
-   height: max-content;
-   color: black;
-   background-color: white;
-   border: 3px solid black;
-   border-radius: 10px;
-   font-family: "Inter", sans-serif;
-   font-size: 1.2rem;
-   font-weight: 600;
-   align-self: center;
-   transition: 0.2s ease;
-}
-.CAD:hover{
-   background-color: black;
-   color: white;
-   cursor: pointer;
-}
-.CAD:active{
-   background-color: white;
-   color: rgb(0, 0, 0);
-}
-
-/* SECTION HEADINGS (shared) */
-
-.section-heading{
-   font-size: 2.5rem;
-   color: var(--ink);
-   font-weight: 700;
-   margin: 0;
-   text-align: center;
-}
-
-.section-sub{
-   max-width: 520px;
-   margin: 16px auto 0;
-   font-size: 1.15rem;
-   color: #514f49;
-   text-align: center;
-}
-
-/* BUILD IN PUBLIC SECTION */
-
-.log-section{
-   width: 100%;
-   max-width: 1000px;
-   margin-top: 140px;
-   padding-top: 60px;
-   border-top: 1px solid var(--line);
-}
-
-.log-content{
-   margin-top: 56px;
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   gap: 72px;
-}
-
-.log-notes{
-   display: flex;
-   flex-direction: column;
-   gap: 22px;
-   max-width: 320px;
-}
-
-.log-notes p{
-   text-align: left;
-   font-size: 1.15rem;
-   font-weight: 500;
-   line-height: 1.5;
-   margin: 0;
-}
-
-.log-entry{
-   position: relative;
-   width: 340px;
-   background: var(--paper-dim);
-   border-radius: 14px;
-   padding: 24px;
-}
-
-.stamp{
-   position: absolute;
-   top: -10px;
-   right: 18px;
-   background: var(--stamp);
-   color: white;
-   font-size: 0.7rem;
-   font-weight: 600;
-   letter-spacing: 0.02em;
-   padding: 5px 12px;
-   border-radius: 999px;
-   transform: rotate(4deg);
+/* Landing page sections, laptop size. Smaller screens are in lp-responsive.css. */
+
+.wrap {
+  max-width: 1240px;
+  margin: auto;
+  padding: 0 40px;
+}
+
+h2 {
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Header and footer */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.logo img {
+  width: 48px;
+  height: 48px;
+}
+
+header .logo {
+  font-size: 20px;
+}
+
+header .logo img {
+  width: 56px;
+  height: 56px;
+  margin-left: -8px;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 104px;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 14px;
 }
-
-.log-entry-header{
-   display: flex;
-   align-items: center;
-   gap: 10px;
+
+/* Hero */
+
+.hero {
+  padding: 88px 0 120px;
+}
+
+.hero h1 {
+  /* 124px on laptops. Below that it shrinks so "Organize. Connect." stays on one line. */
+  font-size: min(124px, calc((100vw - 80px) / 8.7));
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
 }
 
-.avatar-dot{
-   width: 34px;
-   height: 34px;
-   border-radius: 50%;
-   background: var(--ink);
-   flex-shrink: 0;
+.hero-bottom {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 48px;
+  margin-top: 56px;
 }
 
-.log-name{
-   font-weight: 600;
-   font-size: 0.95rem;
+.hero p {
+  max-width: 25em;
+  color: var(--soft);
+  font-size: 22px;
 }
 
-.log-post{
-   margin: 14px 0 0;
-   font-size: 1.05rem;
-   text-align: left;
+/* Build in public */
+
+.public {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 88px;
+  align-items: center;
+  padding: 104px 0;
+  border-top: 1px solid var(--line);
+}
+
+/* The heading comes first in the HTML, but sits on the right on laptops. */
+.public-text {
+  order: 2;
 }
 
-.log-reply{
-   margin-top: 18px;
-   padding-top: 16px;
-   border-top: 1px solid var(--line);
+.public-text p {
+  max-width: 30em;
+  margin-top: 20px;
+  color: var(--soft);
+  font-size: 18px;
 }
 
-.log-reply p{
-   margin: 6px 0 0;
-   font-size: 0.95rem;
-   text-align: left;
-   color: #514f49;
+.author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-/* YOUR PUBLIC DASHBOARD SECTION */
+.author b {
+  display: block;
+  line-height: 1.3;
+}
 
-.dashboard-section{
-   width: 100%;
-   max-width: 1000px;
-   margin-top: 140px;
-   padding-top: 60px;
-   padding-bottom: 60px;
-   border-top: 1px solid var(--line);
-   display: flex;
-   flex-direction: column;
-   align-items: center;
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 15px;
+  font-weight: 600;
 }
 
-.tab-row{
-   display: flex;
-   flex-wrap: wrap;
-   justify-content: center;
-   gap: 8px;
-   margin-top: 48px;
+.avatar.outline {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
 }
 
-.tab{
-   font-family: inherit;
-   font-size: 1rem;
-   font-weight: 500;
-   color: #514f49;
-   background: none;
-   border: none;
-   border-bottom: 2px solid transparent;
-   padding: 8px 4px;
-   cursor: pointer;
-   transition: color 0.2s ease, border-color 0.2s ease;
+.post-text {
+  margin-top: 18px;
+  font-size: 26px;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
 }
 
-.tab:hover{
-   color: var(--ink);
+.post-goal {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+  padding: 24px 28px;
+  border-radius: 14px;
+  background: var(--dim);
 }
 
-.tab.active{
-   color: var(--ink);
-   border-bottom-color: var(--stamp);
-   font-weight: 600;
+.post-goal svg {
+  flex: none;
 }
 
-.tool-panel{
-   width: 100%;
-   max-width: 460px;
-   margin-top: 36px;
+.reply {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
 }
 
-.tool-mock{
-   display: none;
-   background: white;
-   border: 1px solid var(--line);
-   border-radius: 14px;
-   padding: 24px;
-   animation: panelIn 0.25s ease;
+.reply b {
+  font-size: 15px;
 }
 
-.tool-mock.active{
-   display: block;
+.reply p {
+  font-size: 17px;
+  line-height: 1.45;
 }
 
-@keyframes panelIn{
-   from { opacity: 0; transform: translateY(4px); }
-   to { opacity: 1; transform: translateY(0); }
+/* Honeycomb. Every cell is the shared #hex shape, coloured by its level class. */
+
+.honeycomb {
+  display: block;
+  width: 100%;
 }
 
-.tool-mock-header{
-   display: flex;
-   align-items: center;
-   justify-content: space-between;
-   font-weight: 600;
-   font-size: 1.05rem;
+.honeycomb text {
+  fill: var(--soft);
+  font-size: 13px;
+  font-weight: 500;
 }
+
+.l0 { fill: var(--level-0); stroke: var(--control); }
+.l1 { fill: var(--level-1); stroke: var(--level-1); }
+.l2 { fill: var(--level-2); stroke: var(--level-2); }
+.l3 { fill: var(--level-3); stroke: var(--level-3); }
+.today { stroke: var(--ink); stroke-width: 3; }
 
-.visibility-tag{
-   display: inline-flex;
-   align-items: center;
-   gap: 5px;
-   font-size: 0.75rem;
-   font-weight: 500;
-   color: #736f66;
+.days {
+  padding: 96px 0 104px;
+  background: var(--dim);
 }
 
-.visibility-tag.private{
-   color: var(--stamp);
+.days-top {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 64px;
+  margin-bottom: 48px;
 }
 
-/* mini calendar */
-.mini-calendar{
-   margin-top: 18px;
-   display: grid;
-   grid-template-columns: repeat(7, 1fr);
-   gap: 6px;
-   text-align: center;
-   font-size: 0.85rem;
+.days-top p {
+  max-width: 25em;
+  color: var(--soft);
+  font-size: 18px;
 }
 
-.mini-calendar span:nth-child(-n+7){
-   color: #a8a49a;
-   font-weight: 600;
-   font-size: 0.7rem;
+/* You pick what people see.
+   Each preview follows its own button in the HTML, which is the phone layout.
+   On laptops this grid puts the buttons in column 1 and the open preview in
+   column 2. The 1fr rows at the top and bottom keep the left side centred. */
+
+.see {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr repeat(6, auto) 1fr;
+  column-gap: 88px;
+  padding: 104px 0;
 }
 
-.mini-calendar span:not(:nth-child(-n+7)){
-   padding: 6px 0;
-   border-radius: 6px;
-   background: var(--paper-dim);
+.see-top {
+  grid-row: 2;
+  margin-bottom: 28px;
 }
 
-.mini-calendar .today{
-   background: var(--stamp);
-   color: white;
-   font-weight: 600;
+.see-top p {
+  max-width: 30em;
+  margin-top: 16px;
+  color: var(--soft);
+  font-size: 18px;
 }
 
-.mini-events{
-   margin-top: 14px;
-   display: flex;
-   flex-direction: column;
-   gap: 6px;
+.option {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.event-bar{
-   height: 8px;
-   border-radius: 4px;
-   background: var(--paper-dim);
+.option b {
+  display: block;
 }
+
+/* Row 1 is empty space and row 2 is the heading. */
+.option:nth-of-type(1) { grid-row: 3; }
+.option:nth-of-type(2) { grid-row: 4; }
+.option:nth-of-type(3) { grid-row: 5; }
+.option:nth-of-type(4) { grid-row: 6; }
+.option:nth-of-type(5) { grid-row: 7; }
 
-.event-bar.short{
-   width: 55%;
+.option[aria-expanded="true"] {
+  border-color: transparent;
+  border-radius: 8px;
+  background: var(--dim);
 }
 
-/* mini todo */
-.mini-todo{
-   list-style: none;
-   margin: 18px 0 0;
-   padding: 0;
-   display: flex;
-   flex-direction: column;
-   gap: 12px;
-   text-align: left;
-   font-size: 0.95rem;
+.option:focus-visible {
+  position: relative; /* keeps the outline above the next row */
 }
 
-.mini-todo li{
-   position: relative;
-   padding-left: 28px;
+.visibility {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
-.mini-todo li::before{
-   content: "";
-   position: absolute;
-   left: 0;
-   top: 2px;
-   width: 16px;
-   height: 16px;
-   border-radius: 4px;
-   border: 1.5px solid #c9c5ba;
+.visibility .icon {
+  width: 15px;
+  height: 15px;
 }
 
-.mini-todo li.done{
-   color: #a8a49a;
-   text-decoration: line-through;
+.visibility.private {
+  color: var(--red-text);
 }
 
-.mini-todo li.done::before{
-   background: var(--stamp);
-   border-color: var(--stamp);
+.preview {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: center;
+  min-height: 552px; /* height of the Goals preview, so switching doesn't move the page */
+  padding: 28px;
+  border-radius: 14px;
+  background: var(--dim);
 }
 
-/* mini journal */
-.mini-journal{
-   margin-top: 20px;
-   display: flex;
-   flex-direction: column;
-   gap: 12px;
+.preview-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.redact{
-   height: 10px;
-   border-radius: 5px;
-   background: var(--paper-dim);
-   width: 100%;
+.preview-top b {
+  font-size: 18px;
 }
 
-.redact.short{
-   width: 65%;
+.preview-body {
+  margin-top: 24px;
 }
 
-/* mini heatmap */
-.mini-heatmap{
-   margin-top: 18px;
-   display: grid;
-   grid-template-columns: repeat(7, 1fr);
-   gap: 6px;
+.goal-cells {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
 }
 
-.mini-heatmap span{
-   aspect-ratio: 1;
-   border-radius: 4px;
-   background: var(--stamp);
-   opacity: var(--l);
+.streak {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: 600;
 }
 
-.streak-line{
-   margin: 14px 0 0;
-   font-size: 0.9rem;
-   font-weight: 600;
-   color: var(--ink);
+.preview li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
 }
 
-/* FOOTER */
+.preview li:last-child {
+  border-bottom: 0;
+}
 
-footer{
-   margin-top: 140px;
-   padding: 48px 0;
-   border-top: 1px solid var(--line);
-   display: flex;
-   flex-direction: column;
-   align-items: center;
-   gap: 10px;
+.preview time {
+  width: 48px;
+  color: var(--soft);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
 }
 
-.f-logo{
-   height: 48px;
-   width: 48px;
+.checkbox {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--control);
+  border-radius: 4px;
+  background: var(--bg);
 }
 
-.f-text{
-   font-size: 0.95rem;
-   color: #736f66;
-   font-weight: 400;
+.checkbox .icon {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
 }
 
+.done {
+  color: var(--soft);
+  text-decoration: line-through;
+}
 
-/* Modal overlay */
-.modal-overlay {
-   display: none;
-   position: fixed;
-   top: 0;
-   left: 0;
-   width: 100%;
-   height: 100%;
-   background-color: rgba(0, 0, 0, 0.5);
-   backdrop-filter: blur(8px);
-   z-index: 1000;
-   animation: fadeIn 0.3s ease-out;
+.done .checkbox {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
 }
 
-.modal-overlay.active {
-   display: flex;
-   justify-content: center;
-   align-items: center;
+.journal p {
+  font-size: 18px;
 }
 
-@keyframes fadeIn {
-   from {
-         opacity: 0;
-   }
-   to {
-         opacity: 1;
-   }
+.journal p + p {
+  margin-top: 12px;
 }
 
-/* Form container */
-.form-container {
-   background: white;
-   width: 400px;
-   max-width: 90vw;
-   border: 1px solid var(--line);
-   border-radius: 14px;
-   padding: 36px;
-   box-shadow: 0 20px 40px rgba(17, 17, 16, 0.12);
-   position: relative;
-   animation: slideUp 0.4s ease-out;
-   transform-origin: center;
+/* Get in early */
+
+.join {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 480px;
+  gap: 88px;
+  align-items: center;
+  padding: 104px 0;
+  border-top: 1px solid var(--line);
 }
 
-@keyframes slideUp {
-   from {
-         transform: translateY(50px) scale(0.9);
-         opacity: 0;
-   }
-   to {
-         transform: translateY(0) scale(1);
-         opacity: 1;
-   }
+.join-text > p {
+  max-width: 26em;
+  margin-top: 16px;
+  color: var(--soft);
+  font-size: 18px;
 }
 
-/* Close button */
-.close {
-   position: absolute;
-   top: 15px;
-   right: 20px;
-   background: none;
-   border: none;
-   font-size: 24px;
-   font-weight: bold;
-   color: #999;
-   cursor: pointer;
-   transition: color 0.3s ease;
-   width: 30px;
-   height: 30px;
-   display: flex;
-   align-items: center;
-   justify-content: center;
+.bob {
+  --bob-bg: var(--bg);
+  display: block;
+  width: 190px;
 }
 
-.close:hover {
-   color: var(--ink);
+.clueless {
+  display: flex;
+  align-items: end;
+  gap: 28px;
+  margin-top: 44px;
 }
 
-/* Form styles */
-.sign-up-form {
-   display: flex;
-   flex-direction: column;
-   gap: 20px;
+.note {
+  padding-bottom: 52px;
+  color: var(--soft);
+  font: 700 28px/1.15 Gaegu, cursive;
 }
 
-.sign-up-form h2 {
-   text-align: center;
-   color: var(--ink);
-   font-weight: 700;
-   margin: 0 0 10px;
-   font-size: 1.4rem;
+.names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
-
-.sign-up-form label {
-   font-weight: 600;
-   color: #514f49;
-   font-size: 14px;
-   margin-bottom: 5px;
+
+.field {
+  margin-top: 18px;
 }
 
-.sign-up-form input {
-   padding: 12px 16px;
-   border: 1px solid var(--line);
-   border-radius: 8px;
-   font-size: 16px;
-   font-family: inherit;
-   transition: border-color 0.2s ease, box-shadow 0.2s ease;
-   background-color: var(--paper-dim);
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.sign-up-form input:focus {
-   outline: none;
-   border-color: var(--stamp);
-   box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.12);
-   background-color: white;
+.field input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--dim);
+  color: var(--ink);
+  font: inherit;
+  scroll-margin-top: 120px; /* leaves room for the label when a Join button jumps here */
 }
 
-.submit-button {
-   background: black;
-   color: white;
-   border: none;
-   padding: 14px;
-   font-size: 16px;
-   font-weight: 600;
-   border-radius: 8px;
-   cursor: pointer;
-   transition: transform 0.2s ease, box-shadow 0.2s ease;
-   margin-top: 10px;
+.field input:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
-.submit-button:hover {
-   transform: translateY(-1px);
-   box-shadow: 0 5px 15px rgba(179, 38, 30, 0.3);
+.error {
+  margin-top: 8px;
+  color: var(--red-text);
+  font-size: 14px;
 }
 
-.submit-button:disabled {
-   background: black;
-   cursor: not-allowed;
-   transform: none;
-   box-shadow: none;
+.join-form .button {
+  width: 100%;
+  margin-top: 28px;
 }
 
-/* Loading animation */
-.loading {
-   display: none;
-   text-align: center;
-   color: var(--stamp);
-   margin-top: 10px;
+.joined {
+  scroll-margin-top: 120px;
+  text-align: center;
 }
 
-.spinner {
-   border: 2px solid #f3f3f3;
-   border-top: 2px solid var(--stamp);
-   border-radius: 50%;
-   width: 20px;
-   height: 20px;
-   animation: spin 1s linear infinite;
-   display: inline-block;
-   margin-right: 10px;
+.joined:focus {
+  outline: none; /* focused by the script so it gets read out, not a control */
 }
 
-@keyframes spin {
-   0% { transform: rotate(0deg); }
-   100% { transform: rotate(360deg); }
+.joined .bob {
+  width: 260px;
+  margin: 0 auto 24px;
 }
 
-/* Success message - stamped confirmation, echoes the "logged" stamp on the landing page */
-.success-message {
-   display: none;
-   width: max-content;
-   max-width: 100%;
-   margin: 18px auto 0;
-   background: var(--stamp);
-   color: white;
-   padding: 10px 22px;
-   border-radius: 999px;
-   font-weight: 600;
-   font-size: 0.95rem;
-   text-align: center;
-   transform: rotate(-2deg);
+.joined p {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 
-/* Error message - a flagged note, not an alarm block */
-.error-message {
-   display: none;
-   margin-top: 15px;
-   padding: 10px 14px;
-   border-left: 3px solid var(--stamp);
-   background: var(--paper-dim);
-   color: var(--ink);
-   font-size: 0.9rem;
-   text-align: left;
-   border-radius: 0 6px 6px 0;
+.join-bar {
+  display: none;
 }
 
+/* Last, so it wins over the display rules above. */
+.phone-only {
+  display: none;
+}

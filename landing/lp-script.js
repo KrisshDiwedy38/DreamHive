@@ -1,128 +1,111 @@
-// Modal functionality
-const modalOverlay = document.getElementById('modal-overlay');
-const closeButton = document.getElementById('close-button');
-const cadButtons = document.querySelectorAll('[data-trigger="form"]');
-const form = document.getElementById('signup-form');
-const submitButton = document.getElementById('submit-button');
-const loading = document.getElementById('loading');
-const successMessage = document.getElementById('success-message');
-const errorMessage = document.getElementById('error-message');
-
 // Where the Django backend lives. On Vercel, the API is same-origin (routed via
 // vercel.json), so this resolves to ''. Locally, landing (:8080) and the Django
 // dev server (:8000) run on different ports, so we point at :8000 explicitly.
 const API_BASE = window.DREAMHIVE_API_BASE
     || (location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? 'http://localhost:8000' : '');
 
-// Open modal when CAD buttons are clicked
-cadButtons.forEach(button => {
-    button.addEventListener('click', function() {
-        modalOverlay.classList.add('active');
-        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+
+// "You pick what people see": one row is open at a time.
+const options = document.querySelectorAll('.option');
+
+options.forEach((option) => {
+    option.addEventListener('click', () => {
+        options.forEach((other) => {
+            const isPicked = other === option;
+            other.setAttribute('aria-expanded', isPicked);
+            document.getElementById(other.getAttribute('aria-controls')).hidden = !isPicked;
+        });
     });
 });
 
-// Close modal function
-function closeModal() {
-    modalOverlay.classList.remove('active');
-    document.body.style.overflow = 'auto'; // Restore scrolling
-    
-    // Reset form
-    form.reset();
-    loading.style.display = 'none';
-    successMessage.style.display = 'none';
-    errorMessage.style.display = 'none';
-    submitButton.disabled = false;
-    submitButton.textContent = 'SUBMIT';
-}
 
-// Close modal when close button is clicked
-closeButton.addEventListener('click', closeModal);
+// Waitlist form.
+// The "Join the waitlist" buttons are plain links to #first-name. The browser
+// scrolls to a linked input and focuses it by itself, so they need no script.
+const form = document.getElementById('join-form');
+const submitButton = document.getElementById('submit-button');
+const formError = document.getElementById('form-error');
+const joined = document.getElementById('joined');
+const joinBar = document.getElementById('join-bar');
 
-// Close modal when overlay (background) is clicked
-modalOverlay.addEventListener('click', function(e) {
-    if (e.target === modalOverlay) {
-        closeModal();
-    }
-});
+// The phone bar hides while the form (or the message that replaces it) is on screen.
+new IntersectionObserver(([entry]) => {
+    joinBar.hidden = entry.isIntersecting;
+}).observe(document.getElementById('join-area'));
 
-// Close modal with Escape key
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
-        closeModal();
-    }
-});
-
-// Waitlist submission -> DreamHive backend
-form.addEventListener('submit', async function(e) {
-    e.preventDefault();
-
-    // Show loading state
+form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    clearErrors();
     submitButton.disabled = true;
-    submitButton.textContent = 'Submitting...';
-    loading.style.display = 'block';
-    successMessage.style.display = 'none';
-    errorMessage.style.display = 'none';
-
-    // Get form data
-    const formData = new FormData(form);
-    const data = {
-        first_name: formData.get('first-name'),
-        last_name: formData.get('last-name'),
-        email: formData.get('email')
-    };
+    submitButton.textContent = 'Joining...';
 
     try {
-        await submitToWaitlist(data);
+        const response = await fetch(`${API_BASE}/api/waitlist/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
 
-        // Show success message
-        loading.style.display = 'none';
-        successMessage.style.display = 'block';
-        submitButton.textContent = 'SUCCESS!';
-
-        // Auto-close modal after 2 seconds
-        setTimeout(closeModal, 2000);
-
+        if (response.ok) {
+            showJoined();
+        } else if (response.status === 400) {
+            showFieldErrors(await response.json());
+        } else {
+            showFormError('Something went wrong on our side. Your details are still here, so try again in a minute.');
+        }
     } catch (error) {
-        console.error('Submission error:', error);
-        loading.style.display = 'none';
-        errorMessage.textContent = error.message;
-        errorMessage.style.display = 'block';
-
-        // Reset button state
+        // fetch only throws when it gets no usable answer, such as no internet or a stopped server.
+        console.error('Waitlist request failed:', error);
+        showFormError("We couldn't reach DreamHive. Check your connection and try again. Your details are still here.");
+    } finally {
         submitButton.disabled = false;
-        submitButton.textContent = 'SUBMIT';
+        submitButton.textContent = 'Join the waitlist';
     }
 });
 
-async function submitToWaitlist(data) {
-    const response = await fetch(`${API_BASE}/api/waitlist/`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data)
+function clearErrors() {
+    formError.hidden = true;
+    form.querySelectorAll('input').forEach((input) => {
+        input.removeAttribute('aria-invalid');
+        document.getElementById(input.getAttribute('aria-describedby')).hidden = true;
     });
-
-    if (!response.ok) {
-        const body = await response.json().catch(() => ({}));
-        const message = body.email?.[0] || 'There was an error submitting the form. Please try again.';
-        throw new Error(message);
-    }
-
-    return await response.json();
 }
 
+// Django answers with { field_name: ["message"] }, and our inputs use the same names.
+function showFieldErrors(errors) {
+    const badInputs = [...form.querySelectorAll('input')].filter((input) => errors[input.name]);
 
-// Dashboard tool tabs (Calendar / Todo list / Journal / Habit tracker)
-const tabs = document.querySelectorAll('.tab');
+    if (badInputs.length === 0) {
+        showFormError('Something in the form is not right. Check your details and try again.');
+        return;
+    }
 
-tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-        tabs.forEach((t) => t.classList.remove('active'));
-        document.querySelectorAll('.tool-mock').forEach((panel) => panel.classList.remove('active'));
-
-        tab.classList.add('active');
-        document.getElementById(tab.dataset.panel).classList.add('active');
+    badInputs.forEach((input) => {
+        let message = errors[input.name][0];
+        if (input.name === 'email' && message.includes('already exists')) {
+            message = 'That email is already on the waitlist.';
+        }
+        const errorText = document.getElementById(input.getAttribute('aria-describedby'));
+        errorText.textContent = message;
+        errorText.hidden = false;
+        input.setAttribute('aria-invalid', 'true');
     });
-});
+    badInputs[0].focus();
+}
+
+function showFormError(message) {
+    formError.textContent = message;
+    formError.hidden = false;
+}
+
+function showJoined() {
+    form.hidden = true;
+    document.getElementById('clueless').hidden = true; // only one Bob on screen
+    joined.hidden = false;
+    joined.focus();
+
+    // The first field is gone, so point the Join buttons at the message instead.
+    document.querySelectorAll('a[href="#first-name"]').forEach((link) => {
+        link.href = '#joined';
+    });
+}
