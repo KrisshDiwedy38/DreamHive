@@ -1,0 +1,15 @@
+.title, .body { display: block; width: 100%; padding: 0; border: 0; background: none; resize: none; caret-color: var(--red); field-sizing: content; }
+.title:focus, .body:focus { outline: none; }
+.title { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin-top: 18px; }
+.body { font-size: 18px; line-height: 1.7; max-width: 62ch; min-height: 320px; margin-top: 18px; }
+
+.versions { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.version { background: var(--dim); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; }
+.version p { white-space: pre-line; overflow-wrap: anywhere; margin: 12px 0 20px; max-height: 360px; overflow-y: auto; }
+.version .buttons { margin-top: auto; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 1099px) { .versions { grid-template-columns: 1fr; } }
+@media (max-width: 699px) {
+  .title { font-size: 28px; }
+  .body { font-size: 19px; line-height: 1.6; margin-top: 16px; }
+}

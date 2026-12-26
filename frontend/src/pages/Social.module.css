@@ -1,0 +1,79 @@
+.streak { margin: 14px 0 12px; }
+
+/* A post's own page */
+.reply { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.reply .input { flex: 1; }
+.answering { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 14px; color: var(--soft); }
+.comment { display: flex; gap: 12px; padding-top: 18px; }
+.answer { padding-left: 56px; }
+.comment p { margin-top: 2px; white-space: pre-line; }
+.commentActs { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 500; color: var(--soft); margin-left: -2px; }
+.commentActs > button { display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 32px; }
+.liked :global(.lucide) { fill: var(--red); stroke: var(--red); }
+.milestone { display: flex; align-items: center; gap: 14px; min-height: 56px; border-bottom: 1px solid var(--line); }
+
+/* Explore */
+.search { display: flex; align-items: center; gap: 12px; height: 52px; margin-top: 24px; padding: 0 16px; border-radius: 8px; background: var(--dim); }
+.search input { flex: 1; height: 100%; border: 0; background: none; }
+.search input:focus { outline: none; }
+.search input::-webkit-search-cancel-button { display: none; }
+.search:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.shared { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.shared > :last-child { margin-top: 8px; }
+
+/* Profiles */
+.top { display: flex; align-items: center; gap: 24px; }
+.top p { color: var(--soft); margin-top: 4px; }
+.bio { font-size: 18px; margin-top: 20px; }
+.siteLink { display: inline-block; margin-top: 6px; }
+.counts { display: flex; gap: 16px; font-size: 15px; color: var(--soft); margin-top: 10px; }
+.counts a { position: relative; }
+.counts a::after { content: ''; position: absolute; inset: -11px 0; }
+.counts b { color: var(--ink); }
+.goal { display: block; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.goal .cells { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.extra { margin-top: 32px; }
+
+/* Notifications */
+.notices { max-width: 820px; }
+.notices h2 { margin-top: 24px; }
+.notices section + section h2 { margin-top: 40px; }
+.notice { display: flex; align-items: center; gap: 16px; width: 100%; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.notice > div { flex: 1; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.unread { background: var(--ink); }
+
+@media (max-width: 699px) {
+  .comment { padding: 16px 20px 0; }
+  .answer { padding-left: 64px; }
+  .comment p { font-size: 17px; line-height: 1.4; }
+  .replyBar { position: fixed; inset: auto 0 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); }
+  .replyBar .answering { margin: 0 0 8px; }
+  .replyBar .reply { margin: 0; gap: 10px; }
+  .replyBar .input { height: 48px; border-radius: 14px; font-size: 17px; }
+  .replyBar .send { width: 52px; height: 48px; padding: 0; border-radius: 14px; }
+
+  .search { height: 52px; margin: 16px 16px 0; border-radius: 14px; font-size: 17px; }
+  .search input { font-size: 17px; }
+  .clear { margin-right: -10px; }
+  .pad { padding: 18px 20px 0; }
+
+  .phoneTop { display: flex; align-items: center; gap: 16px; padding: 4px 20px 0; }
+  .phoneTop h1 { font-size: 28px; }
+  .bio { font-size: 17px; margin-top: 14px; }
+  .counts { margin-top: 6px; }
+  .section { font-size: 19px; padding: 18px 20px 4px; letter-spacing: -0.01em; }
+  .goal { padding: 18px 20px; }
+  .bell { position: relative; }
+  .bell em { position: absolute; top: 4px; right: 3px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--ink); color: var(--on); font: 600 12px/18px 'Inter Variable'; text-align: center; }
+
+  .notice { align-items: start; gap: 14px; padding: 16px 20px; font-size: 17px; line-height: 1.35; }
+  .notice .when { font-size: 13px; }
+  .dot { margin-top: 6px; }
+
+  .level { margin: 18px 20px 14px; padding: 18px 20px; border-radius: 14px; background: var(--dim); }
+  .level > b { font-size: 19px; }
+  .level svg { width: 100%; }
+  .link { display: flex; align-items: center; gap: 14px; height: 56px; padding: 0 20px; font-size: 17px; font-weight: 500; border-bottom: 1px solid var(--line); }
+  .link > :last-child { margin-left: auto; }
+}

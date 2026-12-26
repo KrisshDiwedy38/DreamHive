@@ -1,0 +1,3 @@
+.kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.kinds button { display: grid; justify-items: center; gap: 6px; padding: 12px 0 10px; border-radius: 14px; font-size: 14px; font-weight: 500; color: var(--soft); }
+.kinds .on { background: var(--float-dim); color: var(--ink); font-weight: 600; }

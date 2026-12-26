@@ -1,0 +1,34 @@
+.compose { display: flex; gap: 12px; margin-top: 24px; }
+.compose .input { flex: 1; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 40px; margin-top: 40px; align-items: start; }
+.cols section + section { margin-top: 40px; }
+.sum { display: flex; align-items: baseline; gap: 12px; margin: 12px 0 16px; flex-wrap: wrap; }
+.big { font-size: 40px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+.habits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.habits li { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 14px; font-weight: 500; }
+.habits .done { color: var(--faint); text-decoration: line-through; }
+.goal { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.goal .soft { font-size: 14px; }
+.cells { display: flex; align-items: center; gap: 12px; flex: none; }
+.cells span { width: 50px; text-align: right; }
+.event { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 8px 0; font-size: 14px; }
+.event span { color: var(--soft); }
+.event b { font-weight: 500; }
+.now { border-left: 3px solid var(--red); padding-left: 12px; margin-left: -15px; }
+.posts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.level { border-top: 1px solid var(--line); padding-top: 24px; }
+
+@media (max-width: 1099px) { .cols { grid-template-columns: 1fr; } }
+
+/* The phone's Today screen */
+@media (max-width: 699px) {
+  .hero { width: 354px; max-width: 100%; margin: 2px auto 0; }
+  .next { display: flex; align-items: center; gap: 14px; height: 60px; margin: 14px 16px 0; padding: 0 18px; border-radius: 14px; background: var(--bar); color: var(--bar-text); font-size: 16px; }
+  .next b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .next span { color: var(--bar-soft); font-size: 14px; flex: none; }
+  .next span:last-child { margin-left: auto; }
+  .left { margin-top: 14px; }
+  .left h2 { font-size: 19px; }
+  .left .leftHead { padding: 0 20px 6px; }
+  .avatarLink { display: grid; place-items: center; width: 44px; height: 44px; }
+}

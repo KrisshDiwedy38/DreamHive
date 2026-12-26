@@ -1,0 +1,37 @@
+.goal { display: flex; align-items: center; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.name { flex: 1; }
+.name b { font-size: 18px; }
+.name div { margin-top: 2px; }
+.cells { width: 280px; display: flex; justify-content: flex-end; }
+.count { width: 46px; text-align: right; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 32px; align-items: start; }
+.comb { display: grid; justify-items: center; align-content: start; gap: 16px; }
+.milestones .text { flex: 1; text-align: left; align-self: stretch; }
+.list a.line:hover .text { text-decoration: underline; }
+
+@media (max-width: 899px) { .grid { grid-template-columns: 1fr; } .cells { width: 262px; } }
+
+@media (max-width: 699px) {
+  .goal { display: block; padding: 18px 20px; }
+  .goal .soft { font-size: 15px; }
+  .phoneCells { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+
+  .cards { display: flex; gap: 12px; padding: 16px 20px 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 20px; scrollbar-width: none; }
+  .card { width: calc(100% - 24px); max-width: 326px; min-height: 584px; flex: none; scroll-snap-align: start; border-radius: 24px; background: var(--dim); padding: 24px 20px; display: flex; flex-direction: column; }
+  .card h2 { font-size: 26px; margin-top: 10px; }
+  .card .comb { margin: 12px 0 20px; }
+  .card .btn { margin-top: auto; }
+  .card .long { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dots { display: flex; justify-content: center; margin-top: 4px; }
+  .dots button { width: 24px; height: 44px; display: grid; place-items: center; }
+  .dots button::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--pale); }
+  .dots [aria-current]::before { background: var(--ink); }
+
+  .grid { display: block; margin-top: 16px; }
+  .grid > * + * { margin-top: 28px; }
+  .grid h2 { font-size: 19px; }
+  .comb { margin: 0 20px; border-radius: 24px; }
+  .pad { padding: 0 20px; }
+  .top { padding: 0 20px; }
+}

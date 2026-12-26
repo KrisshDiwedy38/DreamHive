@@ -1,0 +1,36 @@
+.title { white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 20px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.grid > * { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 8px; font-size: 13px; }
+.weekday { font-weight: 600; color: var(--soft); }
+.day { min-height: 112px; }
+.week .day { min-height: 480px; }
+.number { position: relative; min-width: 20px; font-weight: 600; text-align: left; }
+/* The whole top strip of a day adds an event. */
+.number::after { content: ''; position: absolute; inset: -12px; width: 44px; height: 44px; }
+.outside .number { color: var(--faint); font-weight: 400; }
+.today .number { background: var(--red); color: #fff; border-radius: 50%; width: 26px; height: 26px; display: inline-grid; place-items: center; margin: -3px; }
+.item { position: relative; display: flex; align-items: center; gap: 5px; width: 100%; background: var(--dim); border-radius: 4px; padding: 3px 7px; margin-top: 5px; font-weight: 500; text-align: left; }
+.item span { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.item :global(.lucide) { width: 13px; height: 13px; flex: none; }
+.due { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.week .item { padding: 8px; align-items: start; }
+.week .item span { white-space: normal; overflow-wrap: anywhere; }
+.week .item time { display: block; color: var(--soft); }
+.more { margin-top: 5px; padding: 0 7px; font-weight: 600; color: var(--soft); min-height: 24px; }
+
+@media (max-width: 699px) {
+  .month { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; padding: 10px 12px 14px; font-weight: 500; border-bottom: 1px solid var(--line); }
+  .month > span { height: 26px; font-size: 13px; color: var(--soft); }
+  .month button { position: relative; height: 44px; display: grid; place-items: center; }
+  .month b { font-weight: inherit; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; }
+  .month .faded { color: var(--faint); }
+  .month [aria-pressed='true'] b { box-shadow: inset 0 0 0 2px var(--ink); }
+  .month .now b { background: var(--red); color: #fff; box-shadow: none; }
+  .dot::after { content: ''; position: absolute; bottom: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
+  .now.dot::after { display: none; }
+  .agendaHead { padding: 16px 20px 0; }
+  .agendaHead h2 { font-size: 19px; }
+  .agenda { display: grid; grid-template-columns: 58px 1fr; gap: 12px; width: 100%; padding: 16px 20px; border-bottom: 1px solid var(--line); font-size: 17px; text-align: left; }
+  .agenda b { display: block; }
+  .agenda > :first-child { color: var(--soft); font-size: 15px; padding-top: 2px; }
+}
