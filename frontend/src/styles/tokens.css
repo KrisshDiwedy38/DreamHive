@@ -94,6 +94,10 @@ textarea { resize: none; }
 
 [data-theme='dark'] .logo { filter: invert(1); }
 
+/* The fade between light and dark, see src/lib/theme.ts. */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 200ms; }
+
 .sr-only {
   position: absolute;
   width: 1px;
