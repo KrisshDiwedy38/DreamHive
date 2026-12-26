@@ -1,4 +1,4 @@
-import { Check, Ellipsis, Globe, LockKeyhole } from 'lucide-react'
+import { Check, Ellipsis, Eye, EyeOff, Globe, LockKeyhole } from 'lucide-react'
 import {
   useEffect, useId, useRef, useState,
   type ComponentProps, type PointerEvent, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes,
@@ -92,9 +92,18 @@ const fieldProps = (id: string, { hint, error }: Omit<FieldProps, 'label'>) => (
 
 export function Field({ label, hint, error, ...input }: FieldProps & ComponentProps<'input'>) {
   const id = useId()
+  const [shown, setShown] = useState(false)
+  const box = <input {...fieldProps(id, { hint, error })} {...input} type={shown ? 'text' : input.type} />
   return (
     <FieldShell id={id} label={label} hint={hint} error={error}>
-      <input {...fieldProps(id, { hint, error })} {...input} />
+      {input.type !== 'password' ? box : (
+        <div className={s.password}>
+          {box}
+          <button type="button" className={s.eye} aria-label={shown ? 'Hide password' : 'Show password'} onClick={() => setShown(!shown)}>
+            {shown ? <EyeOff aria-hidden /> : <Eye aria-hidden />}
+          </button>
+        </div>
+      )}
     </FieldShell>
   )
 }

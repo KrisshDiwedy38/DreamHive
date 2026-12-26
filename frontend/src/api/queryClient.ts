@@ -1,5 +1,6 @@
 import { QueryClient } from '@tanstack/react-query'
 import { ApiError } from './error'
+import type { Me } from './types'
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -13,3 +14,12 @@ export const queryClient = new QueryClient({
     mutations: { networkMode: 'always' },
   },
 })
+
+/**
+ * Forget everything that was loaded and carry on as this person, or as a visitor.
+ * 'me' is changed and not removed: the root of the app watches it, and would never hear of a new one.
+ */
+export function startOver(me: Me | null) {
+  queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== 'me' })
+  queryClient.setQueryData(['me'], me)
+}
