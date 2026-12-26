@@ -14,11 +14,12 @@ from .models import Profile, User
 
 SUGGESTED_HABITS = [
     {'name': 'Build for an hour', 'times_per_week': 7},
-    {'name': 'Write 500 words', 'times_per_week': 7},
-    {'name': 'Go for a walk', 'times_per_week': 7},
     {'name': 'Read 10 pages', 'times_per_week': 7},
-    {'name': 'Work out', 'times_per_week': 4},
-    {'name': 'Post an update', 'times_per_week': 3},
+    {'name': 'Write 500 words', 'times_per_week': 7},
+    {'name': 'Learn one new thing', 'times_per_week': 7},
+    {'name': 'Sleep by 1 am', 'times_per_week': 7},
+    {'name': 'Go for a walk', 'times_per_week': 4},
+    {'name': 'Talk to one user', 'times_per_week': 3},
 ]
 
 
