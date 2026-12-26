@@ -51,10 +51,7 @@ export function SettingsPage() {
             <NavLink key={key} to={`/settings/${key}`} className={s.nav}>{title}</NavLink>
           ))}
         </nav>
-        <div className={ui.stack}>
-          {current.body}
-          {section === 'privacy' && <Appearance />}
-        </div>
+        <div>{current.body}</div>
       </div>
     </Page>
   )
