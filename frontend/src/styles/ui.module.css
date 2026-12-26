@@ -1,0 +1,160 @@
+/* Pieces used on more than one page. Anything only one page needs sits next to that page. */
+
+/* Buttons */
+.btn {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--on);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  flex: none;
+  transition: background 150ms ease-out, color 150ms ease-out;
+}
+.white { background: var(--bg); color: var(--ink); }
+.plain, .plain:hover { background: none; color: var(--ink); border-color: transparent; }
+.small { padding: 0 16px; font-size: 14px; }
+.tall { height: 48px; }
+.wide { width: 100%; }
+@media (hover: hover) {
+  .btn:not(:disabled, .white, .plain):hover { background: var(--bg); color: var(--ink); }
+  .white:not(:disabled):hover { background: var(--ink); color: var(--on); }
+}
+
+.link {
+  position: relative;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  white-space: nowrap;
+}
+/* Small things still get a 44px tap area. */
+.link::after, .tap::after { content: ''; position: absolute; inset: 50% -4px auto; height: 44px; transform: translateY(-50%); }
+.tap { position: relative; }
+.icon { width: 44px; height: 44px; display: grid; place-items: center; position: relative; flex: none; border-radius: 8px; }
+.outlined { border: 1px solid var(--ink); }
+
+/* Text */
+.soft { color: var(--soft); font-size: 14px; }
+.faint { color: var(--faint); }
+.sub { color: var(--soft); font-size: 16px; margin-top: 8px; }
+.note { font: 700 22px/1.2 Gaegu, cursive; color: var(--soft); }
+.num { font-variant-numeric: tabular-nums; }
+.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.error { color: var(--red-text); font-size: 14px; font-weight: 500; }
+
+/* Layout */
+.row { display: flex; align-items: center; gap: 12px; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.end { margin-left: auto; }
+.grow { flex: 1; }
+.panel { background: var(--dim); border-radius: 14px; padding: 24px; --bob-bg: var(--dim); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 40px; margin-top: 32px; align-items: start; }
+.stack > * + * { margin-top: 40px; }
+
+/* Tabs under a page title */
+.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line); margin-top: 20px; font-weight: 500; color: var(--soft); overflow-x: auto; scrollbar-width: none; }
+.tabs > * { height: 44px; display: flex; align-items: center; white-space: nowrap; flex: none; }
+.tabs > *:focus-visible { outline-offset: -2px; }
+.tabs > .on { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px var(--red); }
+
+/* One of a few choices, side by side */
+.choice { display: inline-flex; background: var(--dim); border-radius: 8px; padding: 4px; }
+.choice button { position: relative; height: 36px; padding: 0 14px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 6px; font-size: 14px; font-weight: 500; color: var(--soft); }
+.choice button::after { content: ''; position: absolute; inset: -4px 0; }
+.choice .on { background: var(--ink); color: var(--on); font-weight: 600; }
+.choice :global(.lucide) { width: 16px; height: 16px; }
+
+/* Who can see it */
+.vis { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--soft); white-space: nowrap; flex: none; }
+.vis :global(.lucide) { width: 15px; height: 15px; }
+.private { color: var(--red-text); }
+
+/* People */
+.av { width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--on); display: grid; place-items: center; font-size: 13px; font-weight: 600; flex: none; object-fit: cover; }
+.av.light { background: var(--bg); color: var(--ink); border: 1.5px solid var(--ink); }
+.av.m { width: 44px; height: 44px; font-size: 15px; }
+.av.l { width: 88px; height: 88px; font-size: 28px; }
+.person { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.person b { display: block; line-height: 1.35; }
+
+/* Lines in a list */
+.line { display: flex; align-items: center; gap: 14px; min-height: 56px; border-bottom: 1px solid var(--line); }
+.line > .soft { margin-left: auto; text-align: right; flex: none; }
+.line > .soft:empty { display: none; }
+.lineText { flex: 0 1 auto; padding: 8px 0; }
+.line.done { color: var(--faint); }
+.line.done .lineText { text-decoration: line-through; }
+
+/* Checkbox */
+.box { position: relative; width: 20px; height: 20px; border: 1.5px solid var(--control); border-radius: 4px; flex: none; display: grid; place-items: center; color: #fff; background: var(--bg); transition: background 150ms ease-out; }
+.box::after { content: ''; position: absolute; inset: -14px; }
+.box :global(.lucide) { width: 14px; height: 14px; stroke-width: 3; }
+.box.on { background: var(--red); border-color: var(--red); animation: fill 220ms cubic-bezier(0.2, 1.4, 0.4, 1); }
+@keyframes fill { from { transform: scale(0.7); } }
+
+/* Forms */
+.field { display: block; margin-top: 18px; }
+.field > label, .label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.input { width: 100%; height: 48px; border-radius: 8px; border: 0; background: var(--dim); padding: 0 16px; color: var(--ink); }
+textarea.input { display: block; height: auto; min-height: 96px; padding: 12px 16px; }
+.field small { display: block; font-size: 13px; color: var(--soft); margin-top: 6px; }
+.field small.error { color: var(--red-text); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: start; }
+.actions { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
+
+/* Dialogs. On phones they're sheets that come up from the bottom. */
+.dialog { width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 28px; border: 0; border-radius: 14px; background: var(--float); color: var(--ink); box-shadow: var(--shadow); overflow-y: auto; --bob-bg: var(--float); animation: appear 150ms ease-out; }
+.dialog::backdrop { background: var(--shade); }
+.dialog .input, .dialog .choice { background: var(--float-dim); }
+.dialog .white { background: var(--float); }
+.dialog .btn:hover.white { background: var(--ink); }
+.grab { display: none; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+
+/* Menus */
+.menu { position: absolute; right: 0; top: 100%; z-index: 5; min-width: 180px; padding: 6px; border-radius: 14px; background: var(--float); box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+.menu button, .menu a { display: flex; align-items: center; width: 100%; height: 44px; padding: 0 12px; border-radius: 8px; font-size: 15px; font-weight: 500; }
+.menu button:hover, .menu a:hover { background: var(--float-dim); }
+
+/* Empty pages, errors and loading */
+.state { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 40px 16px; }
+.state .btn { margin-top: 12px; }
+.bob { display: block; }
+.bob svg { display: block; width: 100%; height: 100%; }
+.loading { padding: 64px 0; text-align: center; color: var(--faint); font-size: 14px; animation: appear 300ms ease-out 400ms backwards; }
+
+@media (max-width: 1099px) {
+  .two { grid-template-columns: 1fr; }
+  .head { flex-wrap: wrap; }
+}
+
+@media (max-width: 699px) {
+  .two { display: block; margin-top: 0; }
+  .two > * + * { margin-top: 32px; }
+  .btn.big { width: 100%; height: 54px; border-radius: 14px; font-size: 17px; }
+  .input { height: 52px; font-size: 16px; }
+  .av { width: 42px; height: 42px; }
+
+  .tabs { padding: 0 20px; margin-top: 6px; }
+  .person { padding: 14px 20px; }
+  .line { padding: 0 20px; min-height: 54px; font-size: 17px; }
+  .box { width: 24px; height: 24px; }
+  .box::after { inset: -12px; }
+  .choice.full { display: flex; }
+  .choice.full button { flex: 1; height: 40px; }
+
+  .dialog { width: 100%; max-width: 100%; max-height: calc(100dvh - 32px); margin: auto 0 0; padding: 10px 20px calc(24px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; animation: rise 200ms ease-out; }
+  .grab { display: grid; place-items: center; width: 100%; height: 28px; margin: -10px 0 4px; touch-action: none; }
+  .grab::before { content: ''; width: 40px; height: 5px; border-radius: 3px; background: var(--pale); }
+  .actions .btn:not(.plain) { flex: 1; height: 54px; border-radius: 14px; font-size: 17px; }
+}

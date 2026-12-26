@@ -1,0 +1,12 @@
+.win[open] { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.title { font-size: 32px; font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; margin-top: 12px; }
+.text { font-size: 17px; color: var(--soft); margin-top: 10px; }
+.buttons { display: flex; gap: 12px; margin-top: 28px; }
+
+/* On phones it fills the screen. */
+@media (max-width: 699px) {
+  .win { height: 100dvh; max-height: 100dvh; border-radius: 0; background: var(--bg); --bob-bg: var(--bg); padding-top: 44px; }
+  .win > button:first-child { display: none; }
+  .win > :nth-child(3) { margin-top: auto; }
+  .buttons { width: 100%; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 24px; }
+}
