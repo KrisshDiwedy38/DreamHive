@@ -5,6 +5,8 @@ api/__pycache__/
 backend/*.pyc
 backend/db.sqlite3
 backend/.env
+backend/.venv/
+backend/media/
 
 # Frontend (Vite/Node)
 frontend/node_modules/
