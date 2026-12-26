@@ -1,0 +1,7 @@
+.text { text-align: left; align-self: stretch; flex: 1; }
+.plain { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.done { color: var(--faint); text-decoration: line-through; }
+
+.swipe { position: relative; overflow: hidden; touch-action: pan-y; }
+.under { position: absolute; inset: 0; background: var(--red); color: #fff; display: flex; align-items: center; gap: 6px; padding-left: 20px; font-weight: 600; font-size: 17px; }
+.over { background: var(--bg); transition: transform 150ms ease-out; }
