@@ -1,6 +1,7 @@
 from django.conf import settings
 from rest_framework import serializers
 
+from common.dates import today_for
 from common.fields import LowercaseEmailField, PhotoField
 from progress.levels import level_details
 from waitlist.models import WaitlistEntry
@@ -131,5 +132,6 @@ def me_data(user):
         **ProfileSerializer(profile).data,
         **level_details(profile.xp_total),
         'onboarding_done': profile.onboarding_done,
+        'today': today_for(user),  # The app never works out the date by itself.
         'privacy': PrivacySerializer(PrivacySettings.objects.get(user=user)).data,
     }
