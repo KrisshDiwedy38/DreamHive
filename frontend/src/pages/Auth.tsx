@@ -4,7 +4,7 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { api } from '../api/client'
 import { ApiError } from '../api/error'
-import { queryClient } from '../api/queryClient'
+import { queryClient, startOver } from '../api/queryClient'
 import { useMe } from '../api/queries'
 import { session } from '../api/session'
 import type { Me } from '../api/types'
@@ -27,8 +27,7 @@ function useStartSession() {
   const navigate = useNavigate()
   return (me: Me, to: string) => {
     session.start(me.username)
-    queryClient.clear()
-    queryClient.setQueryData(['me'], me)
+    startOver(me)
     navigate(to, { replace: true })
   }
 }
@@ -270,8 +269,7 @@ export function NewPasswordPage() {
     mutationFn: (password: string) => api.post<{ detail: string }>('/auth/password/reset', { uid, token, password }),
     onSuccess: ({ detail }) => {
       session.end(false)
-      queryClient.clear()
-      queryClient.setQueryData(['me'], null)
+      startOver(null)
       navigate('/login', { replace: true, state: { message: detail } })
     },
   })
