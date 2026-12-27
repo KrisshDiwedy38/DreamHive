@@ -1,7 +1,17 @@
+from django.core.files.storage import default_storage
 from django.db import transaction
+
+from accounts.models import Profile
 
 from .models import Comment, Follow, Like, Post
 from .notify import notify_follow, remove_follow_notice, update_like_notice
+
+
+def delete_unused_photo(key):
+    """Delete a photo's file, unless another post or the profile still shows it."""
+    if key and not Post.objects.filter(photo=key).exists() and not Profile.objects.filter(
+            photo=key).exists():
+        default_storage.delete(key)
 
 
 @transaction.atomic

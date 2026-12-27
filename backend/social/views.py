@@ -233,7 +233,9 @@ class PostView(APIView):
         return Response(post_data(request, pk))
 
     def delete(self, request, pk):
-        get_object_or_404(Post, author=request.user, pk=pk).delete()
+        post = get_object_or_404(Post, author=request.user, pk=pk)
+        post.delete()
+        services.delete_unused_photo(post.photo)
         return Response(status=204)
 
 
