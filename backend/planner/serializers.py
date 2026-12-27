@@ -8,6 +8,12 @@ from .models import Event
 from .services import event_days
 
 
+class EventTimeField(serializers.DateTimeField):
+    def enforce_timezone(self, value):
+        sensible_date(value)  # First, because moving year 1 to another time zone crashes.
+        return super().enforce_timezone(value)
+
+
 class EventSerializer(serializers.ModelSerializer):
     """`first_day` and `last_day` say which days to draw it on, in the viewer's time zone."""
 
@@ -24,9 +30,9 @@ class EventSerializer(serializers.ModelSerializer):
         if user.is_authenticated:
             # Times without an offset are read, and all times shown, in the person's zone.
             zone = zone_of(user)
-            fields['start_at'] = serializers.DateTimeField(
+            fields['start_at'] = EventTimeField(
                 required=False, allow_null=True, default_timezone=zone)
-            fields['end_at'] = serializers.DateTimeField(
+            fields['end_at'] = EventTimeField(
                 required=False, allow_null=True, default_timezone=zone)
         return fields
 

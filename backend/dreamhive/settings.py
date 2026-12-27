@@ -212,7 +212,7 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': ['common.auth.CookieJWTAuthentication'],
     'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.IsAuthenticated'],
     'DEFAULT_RENDERER_CLASSES': ['rest_framework.renderers.JSONRenderer'],
-    'DEFAULT_PARSER_CLASSES': ['rest_framework.parsers.JSONParser'],
+    'DEFAULT_PARSER_CLASSES': ['common.parsers.SafeJSONParser'],
     'DEFAULT_THROTTLE_CLASSES': ['common.throttles.WriteThrottle'],
     'EXCEPTION_HANDLER': 'common.errors.exception_handler',
     # How many proxies sit in front of Django. Vercel is one. Without this, people could

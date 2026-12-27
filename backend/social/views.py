@@ -1,5 +1,6 @@
 from django.db import transaction
 from django.db.models import F, Q
+from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import serializers
@@ -57,6 +58,8 @@ class ProfileView(APIView):
     permission_classes = [AllowAny]
 
     def get_person(self, username):
+        if '\x00' in username:  # Postgres refuses to even look for this character.
+            raise Http404
         return get_object_or_404(
             people_for(self.request.user).select_related('privacy'), username=username.lower())
 
