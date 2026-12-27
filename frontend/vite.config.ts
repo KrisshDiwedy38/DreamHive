@@ -7,5 +7,8 @@ const django = { target: process.env.API_URL ?? 'http://127.0.0.1:8000', changeO
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  // One CSS file. When the separate one for Boards failed to load (offline), Vite never asked
+  // for it again, and the page came back without its styles.
+  build: { cssCodeSplit: false },
   server: { proxy: { '/api': django, '/media': django } },
 })

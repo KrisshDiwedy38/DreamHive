@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate } from 'react-router'
 import { RequireLogin, Root, Shell } from './components/Layout'
+import { LazyBoards } from './components/LazyBoards'
 import { LoginPage, NewPasswordPage, ResetPage, SignupPage, VerifyEmailPage } from './pages/Auth'
 import { CalendarPage } from './pages/Calendar'
 import { DashboardPage } from './pages/Dashboard'
@@ -17,15 +18,10 @@ import { PeoplePage, ProfilePage, YouPage } from './pages/Profile'
 import { SettingsPage } from './pages/Settings'
 import { TodoPage } from './pages/Todo'
 
-// Boards bring the drag library along, so they load when someone opens one.
-const board = async () => ({ Component: (await import('./pages/Boards')).BoardPage })
-const boards = async () => ({ Component: (await import('./pages/Boards')).BoardsPage })
-
 export const router = createBrowserRouter([
   {
     Component: Root,
     ErrorBoundary: CrashPage,
-    HydrateFallback: () => null,
     children: [
       { path: '/signup', Component: SignupPage },
       { path: '/login', Component: LoginPage },
@@ -45,8 +41,8 @@ export const router = createBrowserRouter([
               { path: '/explore', Component: ExplorePage },
               { path: '/notifications', Component: NotificationsPage },
               { path: '/goals', Component: GoalsPage },
-              { path: '/boards', lazy: boards },
-              { path: '/boards/:id', lazy: board },
+              { path: '/boards', element: <LazyBoards page="BoardsPage" /> },
+              { path: '/boards/:id', element: <LazyBoards page="BoardPage" /> },
               { path: '/todo', Component: TodoPage },
               { path: '/calendar', Component: CalendarPage },
               { path: '/habits', Component: HabitsPage },
