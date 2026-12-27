@@ -1,10 +1,12 @@
+from django.db import IntegrityError, transaction
 from rest_framework import generics
 from rest_framework.permissions import AllowAny
 
+from common.errors import field_error
 from common.throttles import WaitlistThrottle
 
 from .models import WaitlistEntry
-from .serializers import WaitlistEntrySerializer
+from .serializers import ALREADY_JOINED, WaitlistEntrySerializer
 
 
 class WaitlistCreateView(generics.CreateAPIView):
@@ -14,3 +16,11 @@ class WaitlistCreateView(generics.CreateAPIView):
     throttle_classes = [WaitlistThrottle]
     queryset = WaitlistEntry.objects.all()
     serializer_class = WaitlistEntrySerializer
+
+    def perform_create(self, serializer):
+        try:
+            with transaction.atomic():
+                serializer.save()
+        except IntegrityError:
+            # The same email joined between our check and the save. The database decides.
+            raise field_error('email', ALREADY_JOINED)
