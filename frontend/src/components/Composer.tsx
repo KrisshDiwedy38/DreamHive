@@ -3,6 +3,7 @@ import { ChevronRight, Image as ImageIcon, Target, X } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { api } from '../api/client'
 import { isPublic, useGoals, useUser } from '../api/queries'
+import { DRAFT_PREFIX } from '../api/session'
 import { useCreatePost } from '../api/social'
 import type { Goal, Milestone, Setting } from '../api/types'
 import { cx } from '../lib/cx'
@@ -16,25 +17,51 @@ import { Avatar, FormError, VisTag } from './ui'
 
 type Photo = { file: File; preview: string }
 
+/** An update that isn't posted yet, kept in this tab in case it reloads or the login ends. */
+type Draft = { text: string; milestoneId?: number; visibility: Setting; start: string }
+
+function readDraft(key: string): Draft | null {
+  try {
+    return JSON.parse(sessionStorage.getItem(key) ?? 'null')
+  } catch {
+    return null
+  }
+}
+
 /** Write an update. A box on laptops, the first tab of the Add sheet on phones. */
 export function Composer({ startText = '', startMilestone, onDone }: {
   startText?: string; startMilestone?: number; onDone?: () => void
 }) {
   const me = useUser()
   const phone = useIsPhone()
-  const [text, setText] = useState(startText)
-  const [milestoneId, setMilestoneId] = useState<number | undefined>(startMilestone)
-  const [visibility, setVisibility] = useState<Setting>('public')
+  const draftKey = `${DRAFT_PREFIX}post:${me.username}`
+  // What this one was opened with. A draft that began the same way carries on. Opened with
+  // something else, such as another milestone, it starts new.
+  const start = startText || startMilestone ? `${startMilestone ?? ''}:${startText}` : ''
+  const [draft] = useState(() => {
+    const saved = readDraft(draftKey)
+    return saved && (!start || saved.start === start) ? saved : null
+  })
+  const [text, setText] = useState(draft?.text ?? startText)
+  const [milestoneId, setMilestoneId] = useState(draft ? draft.milestoneId : startMilestone)
+  // Kept too, so something meant for "Only you" can't come back as public.
+  const [visibility, setVisibility] = useState<Setting>(draft?.visibility ?? 'public')
   const [photo, setPhoto] = useState<Photo | null>(null)
   const picker = useRef<HTMLInputElement>(null)
 
   const upload = useMutation({ mutationFn: uploadPhoto })
   const create = useCreatePost(() => {
+    sessionStorage.removeItem(draftKey) // Here too, because onDone can close this before the effect runs.
     setText('')
     setMilestoneId(undefined)
     removePhoto()
     onDone?.()
   })
+
+  useEffect(() => {
+    if (text.trim()) sessionStorage.setItem(draftKey, JSON.stringify({ text, milestoneId, visibility, start } satisfies Draft))
+    else sessionStorage.removeItem(draftKey)
+  }, [draftKey, text, milestoneId, visibility, start])
 
   const preview = photo?.preview
   useEffect(() => () => void (preview && URL.revokeObjectURL(preview)), [preview])

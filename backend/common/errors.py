@@ -6,9 +6,13 @@ Everything else:        {"detail": "message"}
 
 import math
 
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
 from rest_framework import exceptions, status
 from rest_framework.views import exception_handler as drf_exception_handler
 from rest_framework_simplejwt.exceptions import InvalidToken
+
+NOT_FOUND = "We couldn't find that."
 
 
 class Conflict(exceptions.APIException):
@@ -25,6 +29,11 @@ def field_error(field, message):
     return exceptions.ValidationError({field: [message]})
 
 
+@csrf_exempt  # So a write to a wrong address gets this answer, and not a CSRF page.
+def api_not_found(request):
+    return JsonResponse({'detail': NOT_FOUND}, status=404)
+
+
 def exception_handler(exc, context):
     response = drf_exception_handler(exc, context)
     if response is None:
@@ -39,7 +48,7 @@ def exception_handler(exc, context):
     elif isinstance(exc, Conflict):
         response.data = {'detail': str(exc.detail), **exc.extra}
     elif response.status_code == status.HTTP_404_NOT_FOUND:
-        response.data = {'detail': "We couldn't find that."}
+        response.data = {'detail': NOT_FOUND}
     return response
 
 

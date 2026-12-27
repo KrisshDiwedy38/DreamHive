@@ -9,11 +9,29 @@ const REFRESHED_AT = 'dh-refreshed-at'
 
 export const api = {
   get: <T>(path: string) => request<T>('GET', path),
-  post: <T>(path: string, body: unknown = {}) => request<T>('POST', path, { body }),
+  post: <T>(path: string, body: unknown = {}) => postOnce<T>(path, body),
   put: <T>(path: string, body?: unknown, keepalive = false) =>
     request<T>('PUT', path, { body, keepalive }),
   patch: <T>(path: string, body: unknown) => request<T>('PATCH', path, { body }),
   delete: <T>(path: string, body?: unknown) => request<T>('DELETE', path, { body }),
+}
+
+const sending = new Map<string, Promise<unknown>>()
+
+/**
+ * A very fast double click sends the same form twice, before the page can switch the button
+ * off. While the first one is on its way, the second gets the same answer and isn't sent.
+ * Without a body there's nothing to save twice, and two photos do need two upload links.
+ */
+function postOnce<T>(path: string, body: unknown): Promise<T> {
+  const content = JSON.stringify(body)
+  if (content === '{}') return request<T>('POST', path, { body })
+  const key = `${path} ${content}`
+  const same = sending.get(key)
+  if (same) return same as Promise<T>
+  const answer = request<T>('POST', path, { body }).finally(() => sending.delete(key))
+  sending.set(key, answer)
+  return answer
 }
 
 /** Send a request. If the 15-minute login ran out, renew it once and send it again. */

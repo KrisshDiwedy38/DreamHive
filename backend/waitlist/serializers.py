@@ -5,13 +5,15 @@ from common.fields import LowercaseEmailField
 
 from .models import WaitlistEntry
 
+ALREADY_JOINED = 'That email is already on the waitlist.'
+
 
 class WaitlistEntrySerializer(serializers.ModelSerializer):
     # iexact also catches entries saved before emails were lower-cased.
     email = LowercaseEmailField(validators=[UniqueValidator(
         queryset=WaitlistEntry.objects.all(),
         lookup='iexact',
-        message='That email is already on the waitlist.',
+        message=ALREADY_JOINED,
     )])
 
     class Meta:

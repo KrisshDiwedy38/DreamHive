@@ -3,9 +3,10 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path, register_converter
+from django.urls import include, path, re_path, register_converter
 
 from common.dates import DateConverter
+from common.errors import api_not_found
 
 register_converter(DateConverter, 'date')
 
@@ -21,6 +22,7 @@ urlpatterns = [
     path('api/', include('boards.urls')),
     path('api/', include('planner.urls')),
     path('api/', include('journal.urls')),
+    re_path(r'^api/', api_not_found),  # Last, so it only gets what nothing above matched.
     # Uploaded photos. Only does anything when DEBUG is on.
     *static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT),
 ]

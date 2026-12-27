@@ -86,6 +86,7 @@ class VerifyEmailView(PublicWriteView):
         user, address = emails.read_confirm_token(token)
         if user is None:
             raise ValidationError("That link doesn't work any more. Ask for a new one.")
+        old_email = user.email
         user.email = address
         user.email_confirmed_at = user.email_confirmed_at or timezone.now()
         try:
@@ -93,6 +94,8 @@ class VerifyEmailView(PublicWriteView):
                 user.save(update_fields=['email', 'email_confirmed_at'])
         except IntegrityError:
             raise ValidationError('That email is already in use.')
+        if old_email != user.email:
+            emails.send_email_changed(user, old_email)
         return Response({'email': user.email, 'email_confirmed': True})
 
 
@@ -106,7 +109,8 @@ class ResendVerifyView(APIView):
 
 
 class LoginView(PublicWriteView):
-    throttle_classes = [throttles.LoginIpThrottle, throttles.LoginEmailThrottle]
+    throttle_classes = [
+        throttles.LoginIpThrottle, throttles.LoginEmailIpThrottle, throttles.LoginEmailThrottle]
 
     def post(self, request):
         data = checked(LoginSerializer, request).validated_data
@@ -135,7 +139,8 @@ class LogoutView(PublicWriteView):
 
 
 class ForgotPasswordView(PublicWriteView):
-    throttle_classes = [throttles.ResetIpThrottle, throttles.ResetEmailThrottle]
+    throttle_classes = [
+        throttles.ResetIpThrottle, throttles.ResetEmailIpThrottle, throttles.ResetEmailThrottle]
 
     def post(self, request):
         email = checked(EmailSerializer, request).validated_data['email']
@@ -159,6 +164,11 @@ class ResetPasswordView(PublicWriteView):
 
 
 class MeView(APIView):
+    def get_throttles(self):
+        if self.request.method == 'DELETE':  # It asks for the password, so limit the guesses.
+            return [throttles.CurrentPasswordThrottle()]
+        return super().get_throttles()
+
     def get(self, request):
         return Response(me_data(request.user))
 
@@ -191,6 +201,8 @@ class ChangeEmailView(APIView):
 
 
 class ChangePasswordView(APIView):
+    throttle_classes = [throttles.CurrentPasswordThrottle]
+
     def post(self, request):
         data = checked(ChangePasswordSerializer, request).validated_data
         request.user.set_password(data['password'])

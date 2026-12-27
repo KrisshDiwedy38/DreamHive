@@ -12,7 +12,7 @@ import { Page } from '../components/Page'
 import { TodoRow } from '../components/TodoRow'
 import { Avatar, Checkbox, Confirm, isMissing, Menu, VisTag, waiting } from '../components/ui'
 import { cx } from '../lib/cx'
-import { clockTime, dueLabel, longDate, plural, shortDate } from '../lib/format'
+import { clockTime, doneDay, dueLabel, longDate, plural, shortDate } from '../lib/format'
 import { useIsPhone } from '../lib/hooks'
 import { celebrate, showError } from '../lib/ui'
 import ui from '../styles/ui.module.css'
@@ -105,10 +105,11 @@ export function GoalPage() {
 
 function MilestoneRow({ milestone, goal, mine }: { milestone: Milestone; goal: Goal; mine: boolean }) {
   const tick = useTickMilestone()
+  const me = useMe()
   const [editing, setEditing] = useState(false)
   const isNext = milestone.id === goal.next_milestone?.id
   const when = milestone.done
-    ? milestone.done_at && `Done ${shortDate(milestone.done_at.slice(0, 10))}`
+    ? milestone.done_at && `Done ${shortDate(doneDay(milestone.done_at, me?.time_zone))}`
     : milestone.due_date && `Due ${shortDate(milestone.due_date)}`
   const title = isNext && mine ? <b>{milestone.title}</b> : milestone.title
   return (

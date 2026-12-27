@@ -1,5 +1,6 @@
 from django.db import transaction
 from django.db.models import F, Q
+from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import serializers
@@ -10,7 +11,7 @@ from rest_framework.views import APIView
 
 from common.dates import today_for
 from common.pagination import paginate
-from common.throttles import CommentThrottle, PostThrottle
+from common.throttles import CommentThrottle, PostThrottle, ReactionThrottle, SearchThrottle
 from common.visibility import SimpleVisibility, is_public
 from goals.models import Goal
 from goals.serializers import GoalSerializer, PublicTodoSerializer
@@ -57,6 +58,8 @@ class ProfileView(APIView):
     permission_classes = [AllowAny]
 
     def get_person(self, username):
+        if '\x00' in username:  # Postgres refuses to even look for this character.
+            raise Http404
         return get_object_or_404(
             people_for(self.request.user).select_related('privacy'), username=username.lower())
 
@@ -118,6 +121,7 @@ class PersonTodosView(ProfileView):
 
 class FollowView(ProfileView):
     permission_classes = [IsAuthenticated]
+    throttle_classes = [ReactionThrottle]
 
     def put(self, request, username):
         person = self.get_person(username)
@@ -154,6 +158,8 @@ class SuggestedView(APIView):
 
 
 class SearchView(APIView):
+    throttle_classes = [SearchThrottle]
+
     def get(self, request):
         if request.query_params.get('type', 'people') != 'people':
             raise ValidationError('You can only search for people for now.')
@@ -230,7 +236,9 @@ class PostView(APIView):
         return Response(post_data(request, pk))
 
     def delete(self, request, pk):
-        get_object_or_404(Post, author=request.user, pk=pk).delete()
+        post = get_object_or_404(Post, author=request.user, pk=pk)
+        post.delete()
+        services.delete_unused_photo(post.photo)
         return Response(status=204)
 
 
@@ -291,6 +299,8 @@ class CommentView(APIView):
 
 
 class PostLikeView(APIView):
+    throttle_classes = [ReactionThrottle]
+
     def put(self, request, pk):
         return self.set(pk, liked=True)
 
@@ -305,6 +315,8 @@ class PostLikeView(APIView):
 
 
 class CommentLikeView(APIView):
+    throttle_classes = [ReactionThrottle]
+
     def put(self, request, pk):
         return self.set(pk, liked=True)
 

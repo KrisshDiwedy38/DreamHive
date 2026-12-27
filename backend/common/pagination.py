@@ -1,5 +1,8 @@
 from urllib.parse import parse_qs, urlparse
 
+from django.core.exceptions import ValidationError
+from django.db import DataError
+from rest_framework.exceptions import NotFound
 from rest_framework.pagination import CursorPagination
 from rest_framework.response import Response
 
@@ -13,6 +16,14 @@ class Pages(CursorPagination):
 
     page_size = 20
     ordering = '-id'
+
+    def paginate_queryset(self, queryset, request, view=None):
+        try:
+            return super().paginate_queryset(queryset, request, view)
+        except (ValueError, ValidationError, DataError):
+            if self.cursor_query_param not in request.query_params:
+                raise  # Not the cursor's fault, so don't hide it.
+            raise NotFound()  # Someone changed the cursor into something we can't look up.
 
     def get_paginated_response(self, data):
         link = self.get_next_link()

@@ -95,7 +95,7 @@ function SamplePost() {
     <div className={s.sample}>
       <div className={ui.row}>
         <Avatar person={priya} size="m" />
-        <div><b>Priya N.</b><div className={ui.soft}>2 hours ago</div></div>
+        <div><b>Priya N.</b><div className={ui.soft}>An example post</div></div>
       </div>
       <p className={s.text}>Shipped the onboarding redesign today. Four screens down to two.</p>
       <HexRow levels={[3, 3, 3, 0]} r={30} outlined={2} />
@@ -325,7 +325,7 @@ export function VerifyEmailPage() {
         {verify.error && (verify.error instanceof ApiError && verify.error.status === 400
           ? (
             <Empty pose="tangled" title="That link doesn't work" text={
-              me && !me.email_confirmed ? 'You can get a new one in Settings.' : verify.error.message}
+              me ? 'You can get a new one in Settings.' : 'Log in to get a new one in Settings.'}
             >
               {me ? <Link to="/settings/account" className={ui.btn}>Open settings</Link> : onward}
             </Empty>

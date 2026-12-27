@@ -59,6 +59,11 @@ export function dayIn(zone: string, moment: Date): string {
   }).format(moment)
 }
 
+export const browserZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone
+
+/** The day something was finished, in the viewer's zone. The API sends that moment in UTC. */
+export const doneDay = (iso: string, zone = browserZone()) => dayIn(zone, new Date(iso))
+
 /** '12 min', '2 hours', 'Yesterday', 'Monday', '3 Dec'. With `suffix`, '12 min ago'. */
 export function timeAgo(iso: string, suffix = true): string {
   const moment = new Date(iso)
@@ -67,7 +72,7 @@ export function timeAgo(iso: string, suffix = true): string {
   if (minutes < 1) return 'Just now'
   if (minutes < 60) return `${minutes} min${ago}`
 
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
+  const zone = browserZone()
   const day = dayIn(zone, moment)
   const today = dayIn(zone, new Date())
   const daysAgo = daysBetween(day, today)

@@ -1,9 +1,11 @@
 from django.conf import settings
+from django.db import transaction
 from rest_framework import serializers
 
 from common.dates import today_for
 from common.fields import LowercaseEmailField, PhotoField
 from progress.levels import level_details
+from social.services import delete_unused_photo
 from waitlist.models import WaitlistEntry
 
 from .models import PrivacySettings, Profile, User
@@ -38,7 +40,7 @@ class SignupSerializer(serializers.Serializer):
 
     def validate(self, data):
         if settings.SIGNUP_REQUIRES_INVITE and not WaitlistEntry.objects.filter(
-                email__iexact=data['email']).exists():
+                email__iexact=data['email'], invited_at__isnull=False).exists():
             raise serializers.ValidationError(
                 "DreamHive is invite only right now. Join the waitlist and we'll email you.")
         check_password_strength(
@@ -111,6 +113,7 @@ class ProfileSerializer(serializers.ModelSerializer):
         fields = ['display_name', 'bio', 'photo', 'link', 'theme', 'time_zone']
 
     def update(self, profile, data):
+        old_photo = profile.photo
         user_data = data.pop('user', None)
         if user_data:
             profile.user.time_zone = user_data['time_zone']
@@ -119,6 +122,8 @@ class ProfileSerializer(serializers.ModelSerializer):
             setattr(profile, field, value)
         # Only the changed fields, so XP earned at the same moment isn't overwritten.
         profile.save(update_fields=list(data))
+        if old_photo != profile.photo:
+            transaction.on_commit(lambda: delete_unused_photo(old_photo))
         return profile
 
 

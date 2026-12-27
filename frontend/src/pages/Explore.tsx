@@ -6,7 +6,7 @@ import type { Goal, Person, SearchResult } from '../api/types'
 import { GoalCells, HexRow } from '../components/Hex'
 import { Page } from '../components/Page'
 import { PersonRow } from '../components/People'
-import { Empty, ShowMore, waiting } from '../components/ui'
+import { Empty, ShowMore, TryAgain, waiting } from '../components/ui'
 import { cx } from '../lib/cx'
 import { plural } from '../lib/format'
 import { useIsPhone, useSettled } from '../lib/hooks'
@@ -35,7 +35,7 @@ export function ExplorePage() {
     </div>
   )
   const results = !ready
-    ? <><Empty pose="searching" title="Find people who build things" text="Search by name, username or what they're working on." height={160} />{phone && <Suggested />}</>
+    ? <><Empty pose="searching" title="Find people who build things" text="Search by name, username or bio." height={160} />{phone && <Suggested />}</>
     : waiting(search) ?? (
       <>
         {search.rows.map((person) => (
@@ -62,7 +62,9 @@ export function ExplorePage() {
 }
 
 function SharedGoals() {
-  const { data } = useGet<(Goal & { owner: Person })[]>(['explore-goals'], '/explore/goals')
+  const query = useGet<(Goal & { owner: Person })[]>(['explore-goals'], '/explore/goals')
+  const { data } = query
+  if (query.isError && !data) return <TryAgain what="the goals people share" retry={() => void query.refetch()} />
   if (!data?.length) return null
   return (
     <section className={s.pad}>
