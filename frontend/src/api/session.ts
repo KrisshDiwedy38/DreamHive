@@ -23,10 +23,12 @@ export const session = {
   },
 }
 
-/** Unsaved journal text stays in this browser. Logging out on purpose removes it. */
+/** Unsaved journal text and posts stay in this browser. Logging out on purpose removes them. */
 export function forgetDrafts() {
-  for (const key of Object.keys(localStorage)) {
-    if (key.startsWith(DRAFT_PREFIX)) localStorage.removeItem(key)
+  for (const storage of [localStorage, sessionStorage]) {
+    for (const key of Object.keys(storage)) {
+      if (key.startsWith(DRAFT_PREFIX)) storage.removeItem(key)
+    }
   }
 }
 
