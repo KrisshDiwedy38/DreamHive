@@ -60,8 +60,15 @@ export function usePages<T>(key: QueryKey, path: string, enabled = true) {
 }
 
 export const useDashboard = () => useGet<Dashboard>(['dashboard'], '/dashboard')
-export const useHabits = (archived = false) =>
-  useGet<HabitList>(['habits', { archived }], `/habits${archived ? '?archived=true' : ''}`)
+export const useHabits = (archived = false) => useQuery({
+  queryKey: ['habits', { archived }],
+  queryFn: async () => {
+    const list = await api.get<HabitList>(`/habits${archived ? '?archived=true' : ''}`)
+    // A tick that's still being saved isn't in this answer yet, so add it.
+    const marks = queryClient.getMutationCache().findAll({ mutationKey: MARK_HABIT, status: 'pending' })
+    return marks.reduce((data, mark) => withMark(data, mark.state.variables as Mark), list)
+  },
+})
 export const useGoals = (status: 'active' | 'finished' = 'active') =>
   useGet<Goal[]>(['goals', status], `/goals?status=${status}`)
 export const useTodos = () => useGet<Todo[]>(['todos'], '/todos')
@@ -92,9 +99,11 @@ export function useInstant<Input, Result>(options: {
   send: (input: Input) => Promise<Result>
   show: (input: Input) => Patch[]
   keys: string[]
+  mutationKey?: QueryKey
   done?: (result: Result, input: Input) => void
 }) {
   return useMutation({
+    mutationKey: options.mutationKey,
     mutationFn: options.send,
     onMutate: (input) => showNow(options.show(input)),
     onError: (error, _input, undo) => {
@@ -126,18 +135,28 @@ function withToday(days: Day[], today: string, change: number): Day[] {
   })
 }
 
+const MARK_HABIT = ['mark-habit']
+type Mark = { habit: Habit; today: string; done: boolean }
+
+/** The list with one habit ticked or unticked. The same list if it already was. */
+function withMark<T extends { habits: Habit[]; days: Day[] }>(data: T, { habit, today, done }: Mark): T {
+  if (!data.habits.some((one) => one.id === habit.id && one.done_today !== done)) return data
+  return {
+    ...data,
+    habits: withHabit(data.habits, habit.id, done),
+    days: withToday(data.days, today, done ? 1 : -1),
+  }
+}
+
 export function useMarkHabit() {
   return useInstant({
-    send: ({ habit, today, done }: { habit: Habit; today: string; done: boolean }) => {
+    mutationKey: MARK_HABIT,
+    send: ({ habit, today, done }: Mark) => {
       const path = `/habits/${habit.id}/logs/${today}`
       return done ? api.put<Reward>(path) : api.delete<Reward>(path)
     },
-    show: ({ habit, today, done }) => {
-      const change = <T extends { habits: Habit[]; days: Day[] }>(data: T): T => ({
-        ...data,
-        habits: withHabit(data.habits, habit.id, done),
-        days: withToday(data.days, today, done ? 1 : -1),
-      })
+    show: (mark) => {
+      const change = <T extends { habits: Habit[]; days: Day[] }>(data: T) => withMark(data, mark)
       return [['dashboard', change], ['habits', change]]
     },
     keys: ['dashboard', 'habits', 'me', 'unread'],
