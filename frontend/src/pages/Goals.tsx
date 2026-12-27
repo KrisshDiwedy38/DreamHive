@@ -42,7 +42,7 @@ export function GoalsPage() {
           <button key={key} className={cx(tab === key && ui.on)} aria-pressed={tab === key} onClick={() => setTab(key)}>{label}</button>
         ))}
       </div>
-      {waiting(query) ?? <List goals={query.data!} tab={tab} onAdd={() => setAdding(true)} />}
+      {waiting(query) ?? <List goals={query.data!} tab={tab} anyFinished={!!finished.data?.length} onAdd={() => setAdding(true)} />}
       {!phone && tab === 'active' && !!finished.data?.length && (
         <section style={{ marginTop: 44 }}>
           <h2>Finished</h2>
@@ -54,11 +54,13 @@ export function GoalsPage() {
   )
 }
 
-function List({ goals, tab, onAdd }: { goals: Goal[]; tab: string; onAdd: () => void }) {
+function List({ goals, tab, anyFinished, onAdd }: {
+  goals: Goal[]; tab: string; anyFinished: boolean; onAdd: () => void
+}) {
   if (!goals.length) {
     return tab === 'finished'
       ? <Empty pose="walking" title="Nothing finished yet" text="Goals move here when their last milestone is done." />
-      : <Empty pose="building" title="No goals yet" text="What are you building first?"><button className={ui.btn} onClick={onAdd}>Add goal</button></Empty>
+      : <Empty pose="building" title={anyFinished ? 'Nothing active' : 'No goals yet'} text={anyFinished ? 'What are you building next?' : 'What are you building first?'}><button className={ui.btn} onClick={onAdd}>Add goal</button></Empty>
   }
   if (tab === 'cards') return <Cards goals={goals} />
   return goals.map((goal) => <GoalRow key={goal.id} goal={goal} />)

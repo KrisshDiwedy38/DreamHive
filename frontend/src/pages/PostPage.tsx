@@ -80,7 +80,7 @@ function AuthorCard({ username }: { username: string }) {
         <div><b>{person.display_name}</b><div className={ui.soft}>@{username}</div></div>
       </Link>
       {person.bio && <p style={{ marginTop: 14 }}>{person.bio}</p>}
-      <div style={{ marginTop: 16 }}><FollowButton person={person} wide small={false} /></div>
+      {!person.is_me && <div style={{ marginTop: 16 }}><FollowButton person={person} wide small={false} /></div>}
     </section>
   )
 }
