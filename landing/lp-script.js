@@ -50,6 +50,8 @@ form.addEventListener('submit', async (event) => {
             showJoined();
         } else if (response.status === 400) {
             showFieldErrors(await response.json());
+        } else if (response.status === 429) {
+            showFormError('Too many tries from your connection. Your details are still here, so try again in an hour.');
         } else {
             showFormError('Something went wrong on our side. Your details are still here, so try again in a minute.');
         }

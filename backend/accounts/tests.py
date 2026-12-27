@@ -36,3 +36,16 @@ class ChangeEmailTests(ApiTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(self.open_link(token).status_code, 400)
         self.assertEqual(self.user.email, 'mia@example.com')
+
+
+class LoginLimitTests(ApiTestCase):
+    def log_in(self, password, ip):
+        return self.client.post(
+            '/api/auth/login', {'email': 'mia@example.com', 'password': password},
+            content_type='application/json', REMOTE_ADDR=ip).status_code
+
+    def test_stranger_is_stopped_but_the_owner_gets_in(self):
+        self.person('mia')
+        tries = [self.log_in('wrong-password', '10.0.0.1') for _ in range(11)]
+        self.assertEqual(tries, [400] * 10 + [429])
+        self.assertEqual(self.log_in(PASSWORD, '10.0.0.2'), 200)

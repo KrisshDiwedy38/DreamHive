@@ -5,6 +5,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .auth import enforce_csrf
+from .throttles import UploadLinkThrottle, UploadThrottle
 from .uploads import MAX_BYTES, BadPhoto, create_upload, key_from_token, photo_url, save_photo
 
 
@@ -36,12 +37,15 @@ class RawFileParser(BaseParser):
 
 
 class UploadsView(APIView):
+    throttle_classes = [UploadLinkThrottle]
+
     def post(self, request):
         return Response(create_upload(request.user), status=201)
 
 
 class UploadView(APIView):
     parser_classes = [RawFileParser]
+    throttle_classes = [UploadThrottle]
 
     def put(self, request, token):
         key = key_from_token(request.user, token)

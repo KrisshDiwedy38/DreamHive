@@ -109,7 +109,8 @@ class ResendVerifyView(APIView):
 
 
 class LoginView(PublicWriteView):
-    throttle_classes = [throttles.LoginIpThrottle, throttles.LoginEmailThrottle]
+    throttle_classes = [
+        throttles.LoginIpThrottle, throttles.LoginEmailIpThrottle, throttles.LoginEmailThrottle]
 
     def post(self, request):
         data = checked(LoginSerializer, request).validated_data
@@ -138,7 +139,8 @@ class LogoutView(PublicWriteView):
 
 
 class ForgotPasswordView(PublicWriteView):
-    throttle_classes = [throttles.ResetIpThrottle, throttles.ResetEmailThrottle]
+    throttle_classes = [
+        throttles.ResetIpThrottle, throttles.ResetEmailIpThrottle, throttles.ResetEmailThrottle]
 
     def post(self, request):
         email = checked(EmailSerializer, request).validated_data['email']
@@ -162,6 +164,11 @@ class ResetPasswordView(PublicWriteView):
 
 
 class MeView(APIView):
+    def get_throttles(self):
+        if self.request.method == 'DELETE':  # It asks for the password, so limit the guesses.
+            return [throttles.CurrentPasswordThrottle()]
+        return super().get_throttles()
+
     def get(self, request):
         return Response(me_data(request.user))
 
@@ -194,6 +201,8 @@ class ChangeEmailView(APIView):
 
 
 class ChangePasswordView(APIView):
+    throttle_classes = [throttles.CurrentPasswordThrottle]
+
     def post(self, request):
         data = checked(ChangePasswordSerializer, request).validated_data
         request.user.set_password(data['password'])

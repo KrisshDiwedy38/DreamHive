@@ -10,7 +10,7 @@ from rest_framework.views import APIView
 
 from common.dates import today_for
 from common.pagination import paginate
-from common.throttles import CommentThrottle, PostThrottle
+from common.throttles import CommentThrottle, PostThrottle, ReactionThrottle, SearchThrottle
 from common.visibility import SimpleVisibility, is_public
 from goals.models import Goal
 from goals.serializers import GoalSerializer, PublicTodoSerializer
@@ -118,6 +118,7 @@ class PersonTodosView(ProfileView):
 
 class FollowView(ProfileView):
     permission_classes = [IsAuthenticated]
+    throttle_classes = [ReactionThrottle]
 
     def put(self, request, username):
         person = self.get_person(username)
@@ -154,6 +155,8 @@ class SuggestedView(APIView):
 
 
 class SearchView(APIView):
+    throttle_classes = [SearchThrottle]
+
     def get(self, request):
         if request.query_params.get('type', 'people') != 'people':
             raise ValidationError('You can only search for people for now.')
@@ -291,6 +294,8 @@ class CommentView(APIView):
 
 
 class PostLikeView(APIView):
+    throttle_classes = [ReactionThrottle]
+
     def put(self, request, pk):
         return self.set(pk, liked=True)
 
@@ -305,6 +310,8 @@ class PostLikeView(APIView):
 
 
 class CommentLikeView(APIView):
+    throttle_classes = [ReactionThrottle]
+
     def put(self, request, pk):
         return self.set(pk, liked=True)
 

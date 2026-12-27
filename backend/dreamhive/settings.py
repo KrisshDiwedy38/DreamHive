@@ -139,6 +139,19 @@ else:
     }
 
 
+# The rate limits count in here. It's in the database so that every server process sees the
+# same numbers. accounts/migrations/0002 makes the table.
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
+        'LOCATION': 'django_cache',
+        # Past this many rows Django clears out old ones. Its default is 300, which would
+        # throw away limits that are still counting.
+        'OPTIONS': {'MAX_ENTRIES': 50_000},
+    }
+}
+
+
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
 
@@ -200,6 +213,7 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.IsAuthenticated'],
     'DEFAULT_RENDERER_CLASSES': ['rest_framework.renderers.JSONRenderer'],
     'DEFAULT_PARSER_CLASSES': ['rest_framework.parsers.JSONParser'],
+    'DEFAULT_THROTTLE_CLASSES': ['common.throttles.WriteThrottle'],
     'EXCEPTION_HANDLER': 'common.errors.exception_handler',
     # How many proxies sit in front of Django. Vercel is one. Without this, people could
     # fake their IP address and get around the rate limits.
@@ -207,13 +221,22 @@ REST_FRAMEWORK = {
     'DEFAULT_THROTTLE_RATES': {
         'signup': f'{5 * _scale}/hour',
         'login_ip': f'{20 * _scale}/hour',
-        'login_email': f'{10 * _scale}/hour',
+        'login_email_ip': f'{10 * _scale}/hour',
+        'login_email': f'{50 * _scale}/hour',
         'reset_ip': f'{5 * _scale}/hour',
-        'reset_email': f'{3 * _scale}/hour',
+        'reset_email_ip': f'{3 * _scale}/hour',
+        'reset_email': f'{10 * _scale}/hour',
+        'waitlist': f'{10 * _scale}/hour',
+        'current_password': f'{10 * _scale}/hour',
         'username_check': f'{60 * _scale}/minute',
         'send_email': f'{5 * _scale}/hour',
         'posts': f'{30 * _scale}/hour',
         'comments': f'{60 * _scale}/hour',
+        'upload_links': f'{30 * _scale}/hour',
+        'uploads': f'{30 * _scale}/hour',
+        'reactions': f'{120 * _scale}/hour',
+        'search': f'{60 * _scale}/minute',
+        'writes': f'{1000 * _scale}/hour',
     },
 }
 
