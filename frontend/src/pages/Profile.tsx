@@ -9,7 +9,7 @@ import { FollowButton, PersonRow } from '../components/People'
 import { copyLink, PostCard } from '../components/PostCard'
 import { Avatar, Checkbox, Empty, isMissing, Menu, ShowMore, VisTag, waiting } from '../components/ui'
 import { cx } from '../lib/cx'
-import { clockTime, dueLabel, monthName, plural, shortDate } from '../lib/format'
+import { clockTime, doneDay, dueLabel, monthName, plural, shortDate } from '../lib/format'
 import { useIsPhone } from '../lib/hooks'
 import ui from '../styles/ui.module.css'
 import { nextLine, streakTitle } from './Dashboard'
@@ -132,7 +132,7 @@ function Goals({ person, compact }: { person: Profile; compact?: boolean }) {
   const goals = useGet<Goal[]>(['person', person.username, 'goals'], `${path}/goals`)
   const events = useGet<CalendarEvent[]>(['person', person.username, 'events'], `${path}/events`).data ?? []
   const todos = useGet<PublicTodo[]>(['person', person.username, 'todos'], `${path}/todos`).data ?? []
-  const line = (goal: Goal) => (goal.completed_at ? `Finished in ${monthName(goal.completed_at.slice(0, 10))}` : nextLine(goal))
+  const line = (goal: Goal) => (goal.completed_at ? `Finished in ${monthName(doneDay(goal.completed_at, me?.time_zone))}` : nextLine(goal))
   const heading = (text: string) => <h2 className={cx(phone && s.section)}>{text}</h2>
   const when = (event: CalendarEvent) => {
     const day = me ? dueLabel(event.first_day, me.today) : shortDate(event.first_day)

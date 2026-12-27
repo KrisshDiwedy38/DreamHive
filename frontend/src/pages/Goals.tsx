@@ -9,7 +9,7 @@ import { GoalCells, HexGrid } from '../components/Hex'
 import { Page } from '../components/Page'
 import { Empty, VisTag, waiting } from '../components/ui'
 import { cx } from '../lib/cx'
-import { longDate, shortDate } from '../lib/format'
+import { doneDay, longDate, shortDate } from '../lib/format'
 import { useIsPhone } from '../lib/hooks'
 import ui from '../styles/ui.module.css'
 import { nextLine } from './Dashboard'
@@ -69,7 +69,7 @@ function GoalRow({ goal }: { goal: Goal }) {
   const phone = useIsPhone()
   const next = goal.next_milestone
   const line = goal.completed_at
-    ? `Done on ${longDate(goal.completed_at.slice(0, 10))}`
+    ? `Done on ${longDate(doneDay(goal.completed_at, me.time_zone))}`
     : nextLine(goal) + (next?.due_date && !phone ? `, by ${shortDate(next.due_date)}` : '')
   const count = <span className={cx(ui.soft, ui.num, s.count)}>{goal.total_count > 0 && `${goal.done_count} of ${goal.total_count}`}</span>
   const name = <div className={s.name}><b className={ui.clamp}>{goal.title}</b><div className={cx(ui.soft, ui.clamp)}>{line}</div></div>
