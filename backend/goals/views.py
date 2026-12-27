@@ -149,8 +149,9 @@ class GoalActivityView(APIView):
 
     def get(self, request, pk):
         goal = get_object_or_404(
-            Goal.objects.filter(visible_to(request.user, 'goals')).select_related('owner'), pk=pk)
-        return Response(services.goal_activity(goal))
+            Goal.objects.filter(visible_to(request.user, 'goals')).select_related('owner__privacy'),
+            pk=pk)
+        return Response(services.goal_activity(goal, request.user))
 
 
 class TodosView(APIView):

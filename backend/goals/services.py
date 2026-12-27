@@ -6,6 +6,7 @@ from django.utils import timezone
 
 from boards.models import Card
 from common.dates import local_date, start_of_day, today_for, week_start
+from common.visibility import SimpleVisibility
 from progress.services import GOAL_XP, MILESTONE_XP, TODO_XP, award_xp
 from social.notify import notify_milestone
 
@@ -81,13 +82,19 @@ def todo_section(todo, today):
     return 'today' if todo.due_date <= today else 'coming_up'  # Overdue counts as today.
 
 
-def goal_activity(goal):
-    """Finished to-dos and cards for each of the last 8 weeks, in the owner's time zone."""
-    moments = [
-        *goal.todos.exclude(done_at=None).values_list('done_at', flat=True),
-        *Card.objects.filter(column__board__goal=goal).exclude(done_at=None)
-        .values_list('done_at', flat=True),
-    ]
+def goal_activity(goal, viewer):
+    """Finished to-dos and cards for each of the last 8 weeks, in the owner's time zone.
+
+    Other people only get what they could see anyway: to-dos if those are public, and never
+    cards, because boards are always private.
+    """
+    is_owner = goal.owner_id == viewer.pk
+    moments = []
+    if is_owner or goal.owner.privacy.todos == SimpleVisibility.PUBLIC:
+        moments += goal.todos.exclude(done_at=None).values_list('done_at', flat=True)
+    if is_owner:
+        moments += Card.objects.filter(column__board__goal=goal).exclude(
+            done_at=None).values_list('done_at', flat=True)
     this_week = week_start(today_for(goal.owner))
     weeks = [this_week - timedelta(weeks=back) for back in reversed(range(ACTIVITY_WEEKS))]
     counts = dict.fromkeys(weeks, 0)
