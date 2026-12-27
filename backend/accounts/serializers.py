@@ -38,7 +38,7 @@ class SignupSerializer(serializers.Serializer):
 
     def validate(self, data):
         if settings.SIGNUP_REQUIRES_INVITE and not WaitlistEntry.objects.filter(
-                email__iexact=data['email']).exists():
+                email__iexact=data['email'], invited_at__isnull=False).exists():
             raise serializers.ValidationError(
                 "DreamHive is invite only right now. Join the waitlist and we'll email you.")
         check_password_strength(

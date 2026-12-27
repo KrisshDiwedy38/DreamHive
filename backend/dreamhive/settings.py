@@ -256,7 +256,7 @@ SIMPLE_JWT = {
 PASSWORD_RESET_TIMEOUT = 30 * 60
 EMAIL_LINK_MAX_AGE = 3 * 24 * 60 * 60
 
-# When on, only emails on the waitlist can sign up.
+# When on, only people you've invited from the waitlist (in the admin) can sign up.
 SIGNUP_REQUIRES_INVITE = os.environ.get('SIGNUP_REQUIRES_INVITE', str(not DEBUG)) == 'True'
 
 
