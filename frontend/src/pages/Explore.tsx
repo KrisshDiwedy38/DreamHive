@@ -35,7 +35,7 @@ export function ExplorePage() {
     </div>
   )
   const results = !ready
-    ? <><Empty pose="searching" title="Find people who build things" text="Search by name, username or what they're working on." height={160} />{phone && <Suggested />}</>
+    ? <><Empty pose="searching" title="Find people who build things" text="Search by name, username or bio." height={160} />{phone && <Suggested />}</>
     : waiting(search) ?? (
       <>
         {search.rows.map((person) => (
