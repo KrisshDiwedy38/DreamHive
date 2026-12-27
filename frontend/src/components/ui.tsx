@@ -308,6 +308,15 @@ export function Broken({ error, retry }: { error: unknown; retry: () => void }) 
   )
 }
 
+/** For a small part of a page, where Bob would be too much. */
+export function TryAgain({ what, retry }: { what: string; retry: () => void }) {
+  return (
+    <p className={s.partError} role="alert">
+      We couldn't load {what}. <button type="button" className={s.link} onClick={retry}>Try again</button>
+    </p>
+  )
+}
+
 type QueryLike = { isPending: boolean; isError: boolean; data: unknown; error: unknown; refetch: () => unknown }
 
 /** What to show instead of the page while there's nothing to show yet. Null when there is. */

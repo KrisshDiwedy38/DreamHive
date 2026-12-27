@@ -9,7 +9,7 @@ import { useUnread } from '../components/Layout'
 import { Page } from '../components/Page'
 import { PersonRow } from '../components/People'
 import { PostCard } from '../components/PostCard'
-import { Empty, ShowMore, waiting } from '../components/ui'
+import { Empty, ShowMore, TryAgain, waiting } from '../components/ui'
 import { cx } from '../lib/cx'
 import { addDays, inWords, plural, capitalize, weekdayIndex, weekStart } from '../lib/format'
 import { useIsPhone } from '../lib/hooks'
@@ -92,7 +92,9 @@ function YourStreak() {
 
 export function Suggested() {
   const phone = useIsPhone()
-  const { data } = useGet<PersonCard[]>(['suggested'], '/people/suggested')
+  const query = useGet<PersonCard[]>(['suggested'], '/people/suggested')
+  const { data } = query
+  if (query.isError && !data) return <TryAgain what="people to follow" retry={() => void query.refetch()} />
   if (!data?.length) return null
   return (
     <section>
