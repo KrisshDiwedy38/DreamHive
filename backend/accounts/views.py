@@ -86,6 +86,7 @@ class VerifyEmailView(PublicWriteView):
         user, address = emails.read_confirm_token(token)
         if user is None:
             raise ValidationError("That link doesn't work any more. Ask for a new one.")
+        old_email = user.email
         user.email = address
         user.email_confirmed_at = user.email_confirmed_at or timezone.now()
         try:
@@ -93,6 +94,8 @@ class VerifyEmailView(PublicWriteView):
                 user.save(update_fields=['email', 'email_confirmed_at'])
         except IntegrityError:
             raise ValidationError('That email is already in use.')
+        if old_email != user.email:
+            emails.send_email_changed(user, old_email)
         return Response({'email': user.email, 'email_confirmed': True})
 
 
